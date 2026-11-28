@@ -1,3 +1,4 @@
+Podio del reto de la semana siempre visible; widgets de Clasificación corregidos.
 Nuevo widget Clasificación para la pantalla de inicio (pequeño y mediano); en iPhone llega también el widget Próximo bus.
 Puedes eliminar tus datos de juego en Ajustes → Privacidad y estadísticas.
 Clasificaciones de los juegos: toca el icono de perfil, elige un nombre de usuario y compárate con otros jugadores.

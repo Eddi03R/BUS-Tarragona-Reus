@@ -1,3 +1,4 @@
+Challenge of the week podium always visible; Leaderboard widgets fixed.
 New Leaderboard widget for your home screen (small and medium); on iPhone the Next bus widget arrives too.
 You can delete your game data in Settings → Privacy and statistics.
 Game rankings: tap the profile icon, pick a username and compare yourself with other players.
