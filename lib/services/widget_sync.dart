@@ -162,6 +162,7 @@ class WidgetSync with WidgetsBindingObserver {
     _lastBoard = DateTime.now();
     try {
       final lb = Leaderboard.instance;
+      if (lb.name == null) return; // senza nome niente accesso anonimo né rete (privacy)
       final week = Leaderboard.weekOf(DateTime.now());
       final rows = await lb.fetchWeek(week);
       if (rows == null) return; // offline: restano gli ultimi dati
