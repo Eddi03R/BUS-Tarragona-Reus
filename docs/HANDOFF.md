@@ -1,4 +1,4 @@
-# HANDOFF — ErasBus Tarragona (aggiornato al 2026-11-23, versione 1.0.1+80; sito+Android v80 live, iOS 1.0.1 inviata in revisione)
+# HANDOFF — ErasBus Tarragona (aggiornato al 2026-11-28, versione 1.0.2+91; sito, Android e iOS (TestFlight, build 20) con classifiche, profilo e aiuti nei giochi; Android approvato su Google Play)
 
 Documento per iniziare una nuova sessione senza perdere il contesto. **Sezione 4 = tema giochi (il più recente e voluminoso).**
 
@@ -14,7 +14,8 @@ Documento per iniziare una nuova sessione senza perdere il contesto. **Sezione 4
 5. Branch: si lavora sul branch assegnato dalla sessione (es. `ccr-…`), poi merge/fast-forward su `master` solo al rilascio. **Nessuna PR** se non richiesta. I tag non si possono pushare da qui: lo crea il workflow.
 6. Ogni nuova stringa UI va in **tutti e 5 gli .arb** (it template, en, es, ca, de).
 7. **Ogni volta che l'utente chiede una modifica**, ricordargli (in una riga, a fine risposta) di controllare se serve aggiornare la privacy nelle console: Data Safety su Play Console e privacy dell'app su App Store Connect, oltre a `web/privacy.html` e all'informativa in app. Da fare soprattutto se cambiano i dati raccolti (nome utente, ID anonimo, classifiche, nuovi SDK).
-8. Commit con le righe di attribuzione richieste dalla sessione; nessun nome del modello nei file del repo.
+8. **Didascalie e testi per i social (share copy dei video, post) sempre in inglese**, anche se la conversazione è in italiano.
+9. Commit con le righe di attribuzione richieste dalla sessione; nessun nome del modello nei file del repo.
 
 **Regola (2026-11-26): ogni volta che l'utente scrive "Pubblica" o "Rilascia" (le app) devi pubblicare TUTTO:**
 1. **sito web** e **app Android nei test interni** (`deploy-web.yml` su `master` con `android: true`, dopo Tests + Build Check verdi sullo stesso commit; note in `distribution/whatsnew/whatsnew-it-IT`);
@@ -102,9 +103,9 @@ Il passaggio in produzione di iOS lo fa l'utente. Poi avvisarlo con "fatto". Se 
 - **Da fare (non incluso)**: Barcellona T1/T2 come fermate: servono gli orari ufficiali (oggi nei dati solo Reus, Tarragona, Salou).
 - Con Flutter scaricato in `/tmp/fl` (vedi sez. 0) `flutter test` gira in ~40 s: provare lì prima della CI. Nei test il font è Ahem (larghissimo): i testi lunghi in una `Row` danno falsi overflow, usare `Flexible`.
 
-## 0j. CLASSIFICHE E MINI PROFILO (2026-11-26, NON ancora rilasciato)
+## 0j. CLASSIFICHE E MINI PROFILO (2026-11-26, RILASCIATO nella 1.0.2+91: sito, Android test chiusi/interni, iOS TestFlight; iOS non ancora in produzione)
 
-- **Grafica A "Carta giocatore" (2026-11-26, non ancora rilasciata)**: intestazione col gradiente del colore del tema, avatar, nome, livello (1 ogni 5 trofei, `profileLevel`), tre numeri (trofei/vinte/perse) a cavallo del bordo, barre vinte/perse per gioco, podio della sfida. Nell'elenco giochi l'icona della coppa è diventata un'icona profilo (il numero dei trofei resta accanto). Test: `test/profile_screen_test.dart`.
+- **Grafica A "Carta giocatore" (2026-11-26, rilasciata)**: intestazione col gradiente del colore del tema, avatar, nome, livello (1 ogni 5 trofei, `profileLevel`), tre numeri (trofei/vinte/perse) a cavallo del bordo, barre vinte/perse per gioco, podio della sfida. Nell'elenco giochi l'icona della coppa è diventata un'icona profilo (il numero dei trofei resta accanto). Test: `test/profile_screen_test.dart`.
 - La coppa (ora icona profilo) con il numero nell'elenco giochi apre `PlayerProfileScreen` (`lib/screens/player_profile_screen.dart`): nome utente (3-16 caratteri, filtro parolacce, univoco), trofei (= `recordCount`), gioco più usato (partite aperte), vinte/perse per gioco, classifica della settimana e sfida.
 - `lib/services/leaderboard.dart` (`Leaderboard.instance`, caricato in `main.dart`): conteggi sul telefono in `GameStats` (`wins_<gioco>`, `losses_<gioco>`, `wk<settimana>_w_/_p_/_ch`), copiati su Firestore con accesso **anonimo** (`firebase_auth`, `cloud_firestore`). `ResultBanner` registra ogni vittoria/sconfitta leggendo `GameSession` (kind+difficoltà, messo da `GameIntroScreen`); la Parola del giorno conta una volta al giorno (`once`). Si conta **solo da questa versione** in poi.
 - Firestore: `names/{nome minuscolo}` (prenota il nome, univoco), `players/{uid}` (profilo, solo proprietario), `weeks/{n}/players/{uid}` (riga settimanale, la leggono tutti). Settimana = lunedì-domenica UTC, n = giorni da 2024-01-01 / 7. La classifica si calcola nell'app sulle righe della settimana (max 300); nessuna Cloud Function.
@@ -114,7 +115,23 @@ Il passaggio in produzione di iOS lo fa l'utente. Poi avvisarlo con "fatto". Se 
 - **Aiuti con pubblicità in tutti i giochi (2026-11-26)**: `HintButton` (`rewarded_offer.dart`, testi `rewardedHint*` nelle 5 lingue) in tutti i giochi che prima non avevano un aiuto: Tris/Dama/Scacchi (mossa consigliata), Battaglia navale (nave nemica), Briscola (carte del telefono), Connessioni (una parola), Collega i punti (un colore risolto), 2048 (annulla), Impiccato e Parola del giorno (una lettera), Mastermind (un piolo), Campo minato (casella sicura), Quiz (50:50), Corsa (rivive con 1 vita), Slide (tessera consigliata, scelta golosa), Sudoku (una cella), Travasa (provetta vuota). Test: `test/hints_test.dart` (su Linux niente pubblicità: aiuto gratis).
 - **Cambio nome**: la prima scelta e il primo cambio sono liberi, poi uno ogni 30 giorni (app + regola Firestore: `limits/{uid}` con `changed`/`renames`, scritto nello stesso batch del nome; la regola di `names` lo richiede con `getAfter`). La regola non è stata provata con l'emulatore: se il salvataggio del nome dà sempre "già usato", controllare lì. Su Android si rilascia solo in test interni con `release.yml` (input `tracks=internal`), senza passare da `deploy-web.yml` (che pubblicherebbe anche il sito).
 - **App Check** attivo su Android (Play Integrity) e iOS (App Attest, entitlement aggiunto da `tools/ios_setup.sh`) in `AnalyticsService.init`; sito con reCAPTCHA Enterprise (chiave pubblica nel codice, `AnalyticsService.init`). Per ora **non applicato** ("unenforced") in console: dopo qualche giorno dal rilascio, se la quota di richieste verificate è alta, attivare Enforce per Firestore e Authentication. Se l'iOS non verifica: controllare la capability App Attest sull'App ID.
+- **Classifica della settimana, versione 2 (elenco con avatar)**: una riga per categoria (più giochi diversi + i 3 giochi con più vittorie) con iniziale, nome e numero; `PlayerProfileScreen(boards:)` accetta classifiche già pronte per i test (`test/profile_screen_test.dart`). Barre vinte/perse: le `ColoredBox` vogliono `crossAxisAlignment: stretch`, altrimenti non si vedono (bug trovato su telefono e corretto).
+- **Novità (avviso)**: voce 1.0.2 riscritta con `WhatsNew.revision = 2` (vedi la sezione dell'avviso). Per rilanciarlo senza cambiare versione: riscrivere la voce e alzare `revision`.
+- **Da fare dall'utente**: Data Safety su Play Console e privacy su App Store Connect (nome utente + ID anonimo); passaggio in produzione di iOS e Play; **attivare "Enforce" di App Check** su Firestore e Authentication dopo qualche giorno, quando la quota di richieste verificate è alta (vale anche per il sito: reCAPTCHA Enterprise).
 - Test: `test/leaderboard_test.dart`.
+
+## 0k. Video "Finally on Android" (2026-11-27)
+
+- `store/video/brag-android.mp4` (24 s, verticale 1080x1920, in inglese, senza musica; + `brag-android.jpg` e `share-copy-android.txt`). Sorgente Hyperframes in `tools/brag-video-android/` (`index.html`, `brag-plan.md`, `composition-brief.md`). Stessa griglia di battiti del video iOS (114,84 BPM, t = 0,04 + n x 0,5225 s): la stessa musica ci sta; si rigenera con `npx hyperframes@0.9.88 render --output ../../store/video/brag-android.mp4` dalla cartella.
+- Le schermate sono dell'app vera, ma "Android" solo come formato: `tools/store_screenshots/android_shots_test.dart` (1080x2400, 411x914 dp) → `/tmp/shots-android`; poi `python3 tools/brag-video-android/prepare_shots.py` ridisegna le scritte dei pulsanti (nei test escono come blocchi) e scrive i webp in `tools/brag-video-android/assets/shots`. Cornice del telefono, foro della fotocamera, barra di stato e gesto "home" sono HTML/CSS. Servono `pip install pillow numpy scipy`.
+- Tema: scuro, Halloween, Natale, GTA 6; giochi: elenco (25), Briscola, Corsa del minibus (notte), Travasa i colori con il pulsante "Ask for a hint".
+
+## 0l. WIDGET iOS E CLASSIFICA, SKILL security-audit (2026-11-28, NON ancora rilasciato né provato)
+
+- **Widget iOS "Prossimo bus"** (WidgetKit): sorgenti in `ios_config/widget/` (`NextBusWidget.swift`, `LeaderboardWidget.swift`, `WidgetBundle.swift`, Info.plist, entitlements). `tools/ios_setup.sh` crea il target `NextBusWidget` (bundle `app.lumelabs.bustarragona.NextBusWidget`), l'App Group `group.app.lumelabs.bustarragona` e l'embedding. Dart scrive il JSON nell'App Group con `home_widget` (`WidgetSync`). Mostra le prossime 2 corse (piccolo = prima rotta, medio = tutte e due), colori del tema. **Non provato**: se la firma fallisce, registrare sul portale Apple l'App ID dell'estensione e l'App Group.
+- **Widget "Classifica"** (piccolo 2x2 e medio 4x2, Android + iOS): top 3 per vittorie della settimana (+ top 3 della sfida nel medio) e la tua posizione. Dati: `WidgetSync.boardData`/`syncBoard` (legge Firestore al massimo 1 volta/minuto, pref `lb_widget_data`). Android: `LeaderboardWidgetProvider.kt`, layout `lb_widget_*.xml`; un tocco apre il profilo (`widget_target=profile`). Test: `test/board_widget_test.dart`.
+- **Correzioni dall'audit (2026-11-28)**: regole Firestore più strette (formato e parolacce del nome, `limits/{uid}.name` = nome creato nello stesso batch, `hasOnly` e mappe solo con nomi di gioco, settimana corrente o precedente, `ch` ≤ 200); il client salta le righe malformate; "Elimina i miei dati di gioco" in Impostazioni → Privacy e statistiche (`Leaderboard.deleteMyData`: profilo, ultime 54 settimane, nome, accesso anonimo; `limits` resta senza nome). **Le regole vanno pubblicate (`deploy-firestore-rules.yml`) insieme all'app**: la nuova app scrive `name` in `limits`, che le regole vecchie rifiutano; le app vecchie non possono più scegliere un nome finché non si aggiornano.
+- **Skill `security-audit`** (Cloudflare, MIT) in `.claude/skills/security-audit/`: fuori dalle build come il resto di `.claude/`. Report dell'audit in `~/security-audit-skill/bus-tarragona-reus/run-1`.
 
 ## 1. Progetto in breve
 
@@ -218,6 +235,8 @@ Stato (storico): v1.0.0+48 era pubblicata; la versione corrente è nel `pubspec.
 - **Privacy policy pubblica**: `web/privacy.html` (finisce su GitHub Pages via gh-pages; la copia in-app è `PrivacyPolicyScreen`). Aggiornata per ads, abbonamento, Analytics/Crashlytics.
 
 ## 6. Cose in sospeso / decisioni aperte
+
+0. **Widget iOS**: scritto (sez. 0l), da verificare con una build TestFlight. Vecchia nota: Servirebbe un'estensione WidgetKit in Swift, un App Group condiviso con l'app, e l'aggiunta del target in `tools/ios_setup.sh` (la cartella `ios/` si rigenera a ogni build) con relativi profili di firma; non provabile in locale, da verificare con una build TestFlight. Proposta all'utente: versione minima con le prossime 2 corse della linea abituale, senza pulsanti. In attesa della sua risposta.
 
 1. **Fermata di ritorno da Flash Back (notte)**: nei dati notturni (NT2/NT3, da reusdigital.cat ed empresaplana.cat) Plaça Europa è solo fermata **di andata**; per tornare a Tarragona (NT3) il bus passa da Av. Andorra (H10 Salou Princess) e C/ Amposta, per Reus (NT2) la corsa parte da C/ Barcelona (Bar Bus). L'utente ha detto di **lasciar stare per ora** (potrebbe fermare davanti al locale senza essere negli orari, come La Cage).
 2. **Link ESN Tarragona**: da aggiungere quando disponibile.

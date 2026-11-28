@@ -3,4 +3,5 @@
     <string name="widget_description">Prossimo bus di Casa e fermata abituale</string>
     <string name="widget_info">Info utili</string>
     <string name="widget_games">Giochi</string>
+    <string name="lb_widget_description">Classifica dei giochi della settimana</string>
 </resources>

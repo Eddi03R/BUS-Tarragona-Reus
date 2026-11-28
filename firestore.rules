@@ -6,6 +6,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     function signedIn() { return request.auth != null; }
+    // giochi validi (GameKind in lib/games/game_art.dart): le mappe per gioco usano solo questi nomi
+    function games() { return ['busJam', 'sudoku', 'maze', 'battleship', 'ticTacToe', 'blocks', 'g2048', 'memory', 'wordle', 'flow', 'snake', 'minesweeper', 'solitaire', 'slide', 'connections', 'flappy', 'quiz', 'checkers', 'chess', 'arrows', 'briscola', 'race', 'mastermind', 'hangman', 'waterSort']; }
+    function perGame(m) { return m is map && m.keys().hasOnly(games()); }
+    // settimana corrente (lunedì-domenica UTC dal 2024-01-01, come Leaderboard.weekOf)
+    function curWeek() { return math.floor((request.time.toMillis() - 1704067200000) / 604800000); }
     function owner(uid) { return signedIn() && request.auth.uid == uid; }
     // il nome scritto nel documento deve essere quello prenotato da questo utente
     function ownName() {
@@ -17,11 +22,17 @@ service cloud.firestore {
     match /names/{name} {
       allow read: if signedIn();
       // un nome nuovo si crea solo insieme alla scrittura di limits/{uid} (vedi sotto)
+      // stesso formato e filtro parolacce dell'app (Leaderboard.isValidName / isBadName, in breve);
+      // il nome deve essere quello scritto in limits/{uid} nello stesso batch: un solo nome per cambio
       allow create: if signedIn()
-          && name.matches('^[^/]{3,16}$')
+          && name.matches('^[\\p{L}0-9_.-]{3,16}$')
+          && name == name.lower()
+          && !name.matches('.*(cazzo|merda|stronz|puttana|vaffanculo|minchia|coglion|frocio|bastard|fuck|shit|bitch|cunt|asshole|nigg|faggot|whore|slut|hitler|mierda|joder|cabron|gilipollas|pendejo|maricon|hijoputa|collons|fillde|scheiss|fotze|hurensohn|wichser|schlampe).*')
+          && !(name in ['puta', 'dick', 'figa', 'troia', 'cono', 'polla', 'arsch', 'nazi', 'rape', 'culo'])
           && request.resource.data.keys().hasOnly(['uid'])
           && request.resource.data.uid == request.auth.uid
-          && getAfter(/databases/$(db)/documents/limits/$(request.auth.uid)).data.changed == request.time;
+          && getAfter(/databases/$(db)/documents/limits/$(request.auth.uid)).data.changed == request.time
+          && getAfter(/databases/$(db)/documents/limits/$(request.auth.uid)).data.name == name;
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
@@ -30,21 +41,31 @@ service cloud.firestore {
     match /limits/{uid} {
       allow read: if owner(uid);
       allow create: if owner(uid)
-          && request.resource.data.keys().hasOnly(['changed', 'renames'])
+          && request.resource.data.keys().hasOnly(['changed', 'renames', 'name'])
+          && request.resource.data.name is string
           && request.resource.data.changed == request.time
           && request.resource.data.renames == 0;
       allow update: if owner(uid)
-          && request.resource.data.keys().hasOnly(['changed', 'renames'])
-          && request.resource.data.changed == request.time
-          && request.resource.data.renames == resource.data.renames + 1
-          && (resource.data.renames == 0 || request.time >= resource.data.changed + duration.value(30, 'd'));
+          && request.resource.data.keys().hasOnly(['changed', 'renames', 'name'])
+          && request.resource.data.name is string
+          && ((request.resource.data.changed == request.time
+               && request.resource.data.renames == resource.data.renames + 1
+               && (resource.data.renames == 0 || request.time >= resource.data.changed + duration.value(30, 'd')))
+              // "Elimina i miei dati": si toglie solo il nome, il limite resta
+              || (request.resource.data.name == ''
+               && request.resource.data.changed == resource.data.changed
+               && request.resource.data.renames == resource.data.renames));
     }
 
     // profilo: lo legge e lo scrive solo il proprietario
     match /players/{uid} {
       allow read: if owner(uid);
-      allow create, update: if owner(uid) && ownName() && request.resource.data.trophies is int
-          && request.resource.data.trophies >= 0 && request.resource.data.trophies <= 1000;
+      allow create, update: if owner(uid) && ownName()
+          && request.resource.data.keys().hasOnly(['name', 'trophies', 'wins', 'losses', 'plays', 'updated'])
+          && request.resource.data.trophies is int
+          && request.resource.data.trophies >= 0 && request.resource.data.trophies <= 1000
+          && perGame(request.resource.data.wins) && perGame(request.resource.data.losses)
+          && perGame(request.resource.data.plays);
       allow delete: if owner(uid);
     }
 
@@ -52,8 +73,11 @@ service cloud.firestore {
     match /weeks/{week}/players/{uid} {
       allow read: if signedIn();
       allow create, update: if owner(uid) && ownName()
+          && week.matches('^[0-9]{1,5}$') && int(week) >= curWeek() - 1 && int(week) <= curWeek()
+          && request.resource.data.keys().hasOnly(['name', 'games', 'wins', 'ch'])
           && request.resource.data.games is int && request.resource.data.games >= 0 && request.resource.data.games <= 30
-          && request.resource.data.ch is int && request.resource.data.ch >= 0 && request.resource.data.ch <= 500;
+          && perGame(request.resource.data.wins)
+          && request.resource.data.ch is int && request.resource.data.ch >= 0 && request.resource.data.ch <= 200;
       allow delete: if owner(uid);
     }
   }

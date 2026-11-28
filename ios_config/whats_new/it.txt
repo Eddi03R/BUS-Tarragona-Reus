@@ -1,3 +1,5 @@
+Nuovo widget Classifica per la schermata Home (piccolo e medio); su iPhone arriva anche il widget Prossimo bus.
+Puoi eliminare i tuoi dati di gioco da Impostazioni → Privacy e statistiche.
 Classifiche dei giochi: tocca l'icona profilo, scegli un nome utente e confrontati con gli altri giocatori.
 Sfida della settimana: ogni settimana un gioco diverso, vince chi fa più vittorie.
 Il tuo profilo: livello, trofei e vinte/perse per ogni gioco.

@@ -1,3 +1,5 @@
+Neues Ranglisten-Widget für den Startbildschirm (klein und mittel); auf dem iPhone kommt auch das Widget Nächster Bus.
+Du kannst deine Spieldaten unter Einstellungen → Datenschutz und Statistiken löschen.
 Ranglisten der Spiele: Tippe auf das Profilsymbol, wähle einen Benutzernamen und vergleiche dich mit anderen Spielern.
 Challenge der Woche: jede Woche ein anderes Spiel, die meisten Siege gewinnen.
 Dein Profil: Level, Trophäen und Siege/Niederlagen für jedes Spiel.

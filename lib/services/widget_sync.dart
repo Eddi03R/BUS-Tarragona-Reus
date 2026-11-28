@@ -3,6 +3,7 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/schedule_repository.dart';
@@ -10,6 +11,10 @@ import 'calendar_resolver.dart';
 import 'journey_planner.dart';
 import '../screens/arcade_screen.dart';
 import '../screens/info_screen.dart';
+import '../screens/player_profile_screen.dart';
+import '../games/game_common.dart' show difficultyLabel;
+import '../games/game_intro_screen.dart' show gameTitle;
+import 'leaderboard.dart';
 import '../theme/app_theme.dart';
 import 'locale_controller.dart';
 import 'my_places_controller.dart';
@@ -22,7 +27,7 @@ class WidgetTrip {
   const WidgetTrip(this.departure, this.arrival);
 }
 
-/// Prepara per il widget Android le prossime corse di "Casa" e "Fermata
+/// Prepara per il widget (Android e iOS) le prossime corse di "Casa" e "Fermata
 /// abituale" e le salva in SharedPreferences, dove il widget le legge anche
 /// quando l'app è chiusa. Copre 72 ore, quindi resta valido per qualche giorno.
 class WidgetSync with WidgetsBindingObserver {
@@ -31,6 +36,8 @@ class WidgetSync with WidgetsBindingObserver {
 
   static const _channel = MethodChannel('app.lumelabs.bustarragona/widget');
   static const _prefKey = 'widget_data';
+  static const _boardKey = 'lb_widget_data';
+  DateTime _lastBoard = DateTime.fromMillisecondsSinceEpoch(0);
   static const hoursAhead = 72;
   static const maxTrips = 10;
 
@@ -40,7 +47,10 @@ class WidgetSync with WidgetsBindingObserver {
   /// la schermata giusta anche con l'app già aperta.
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  static const _iosGroup = 'group.app.lumelabs.bustarragona';
+
+  bool get _ios => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  bool get _supported => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || _ios);
 
   void start() {
     if (!_supported || _started) return;
@@ -49,10 +59,18 @@ class WidgetSync with WidgetsBindingObserver {
     MyPlacesController.instance.addListener(sync);
     LocaleController.instance.addListener(sync);
     ThemeController.instance.addListener(sync); // il widget segue il tema scelto
+    Leaderboard.instance.addListener(() => syncBoard());
+    if (_ios) {
+      HomeWidget.setAppGroupId(_iosGroup);
+      sync();
+      syncBoard();
+      return;
+    }
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'open') _open(call.arguments as String?);
     });
     sync();
+    syncBoard();
     // Avvio da un pulsante del widget (app chiusa): apre la schermata dopo il primo frame.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       try {
@@ -68,6 +86,7 @@ class WidgetSync with WidgetsBindingObserver {
     final Widget? page = switch (target) {
       'info' => const InfoScreen(),
       'games' => const ArcadeScreen(),
+      'profile' => const PlayerProfileScreen(),
       _ => null,
     };
     if (page != null) nav.push(MaterialPageRoute<void>(builder: (_) => page));
@@ -113,6 +132,64 @@ class WidgetSync with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed || state == AppLifecycleState.paused) sync();
+    if (state == AppLifecycleState.resumed) syncBoard();
+  }
+
+  /// Dati del widget classifica: i primi 3 per vittorie della settimana, i primi 3
+  /// della sfida e la posizione di chi gioca ([myUid]).
+  @visibleForTesting
+  static Map<String, dynamic> boardData(List<WeekRow> rows, String? myUid, String? name) {
+    Map<String, dynamic> top(int Function(WeekRow) v) {
+      final s = [for (final r in rows) if (v(r) > 0) r]..sort((a, b) => v(b).compareTo(v(a)));
+      final i = s.indexWhere((r) => r.uid == myUid);
+      return {
+        'rows': [for (final r in s.take(3)) {'n': r.name, 'v': v(r), 'me': r.uid == myUid}],
+        'me': i < 0 ? null : {'rank': i + 1, 'v': v(s[i])},
+        'count': s.length,
+      };
+    }
+
+    return {
+      'hasName': name != null,
+      'wins': top((r) => r.wins.values.fold(0, (a, b) => a + b)),
+      'ch': top((r) => r.ch),
+    };
+  }
+
+  /// Aggiorna il widget classifica (rete: al massimo una volta al minuto).
+  Future<void> syncBoard() async {
+    if (!_supported || DateTime.now().difference(_lastBoard) < const Duration(minutes: 1)) return;
+    _lastBoard = DateTime.now();
+    try {
+      final lb = Leaderboard.instance;
+      final week = Leaderboard.weekOf(DateTime.now());
+      // senza nome niente accesso anonimo né rete (privacy): il widget mostra solo l'invito
+      final rows = lb.name == null ? <WeekRow>[] : await lb.fetchWeek(week);
+      if (rows == null) return; // offline: restano gli ultimi dati
+      final l = await _l10n();
+      final (game, diff) = Leaderboard.challengeFor(week);
+      final data = {
+        ...boardData(rows, lb.myUid, lb.name),
+        'labels': {
+          'title': l.weeklyTitle,
+          'wins': l.profileWon,
+          'game': '${gameTitle(l, game)} · ${difficultyLabel(l, diff)}',
+          'empty': lb.name == null ? l.challengeNoName : l.weeklyEmpty,
+          'noName': l.challengeNoName,
+        },
+        'theme': themeData(),
+      };
+      if (_ios) {
+        await HomeWidget.saveWidgetData<String>(_boardKey, jsonEncode(data));
+        await HomeWidget.updateWidget(iOSName: 'LeaderboardWidget');
+        return;
+      }
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_boardKey, jsonEncode(data));
+      await _channel.invokeMethod<void>('refreshBoard');
+    } catch (e) {
+      debugPrint('Board widget sync failed: $e');
+    }
   }
 
   /// Corse future da [originId] a [destinationId] nelle prossime [hoursAhead] ore,
@@ -221,6 +298,11 @@ class WidgetSync with WidgetsBindingObserver {
             route(l.goToUsual, home.id, usual.id),
           ],
         };
+      }
+      if (_ios) {
+        await HomeWidget.saveWidgetData<String>(_prefKey, jsonEncode(data));
+        await HomeWidget.updateWidget(iOSName: 'NextBusWidget');
+        return;
       }
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_prefKey, jsonEncode(data));

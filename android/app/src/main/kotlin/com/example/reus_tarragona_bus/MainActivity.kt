@@ -40,6 +40,10 @@ class MainActivity : FlutterActivity() {
                     NextBusWidgetProvider.refreshAll(applicationContext)
                     result.success(null)
                 }
+                "refreshBoard" -> {
+                    LeaderboardWidgets.refreshAll(applicationContext)
+                    result.success(null)
+                }
                 "getInitialTarget" -> {
                     result.success(pendingTarget)
                     pendingTarget = null

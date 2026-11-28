@@ -515,7 +515,7 @@
   "challengeLast": "Letzte Woche ({game}, {level}): {name} gewann mit {n} Siegen",
   "@challengeLast": {"placeholders": {"game": {"type": "String"}, "level": {"type": "String"}, "name": {"type": "String"}, "n": {"type": "int"}}},
   "privacySection7Title": "Profil und Ranglisten",
-  "privacyPolicyP7": "Wenn du einen Benutzernamen für die Spiele-Ranglisten wählst, werden Name, Trophäen und Siege/Niederlagen bei Firebase (Google) unter einer anonymen ID gespeichert, ohne E-Mail oder Passwort. Andere Spieler sehen den Namen in den Ranglisten. Wählst du keinen Namen, wird nichts gesendet.",
+  "privacyPolicyP7": "Wenn du einen Benutzernamen für die Spiele-Ranglisten wählst, werden Name, Trophäen und Siege/Niederlagen bei Firebase (Google) unter einer anonymen ID gespeichert, ohne E-Mail oder Passwort. Andere Spieler sehen den Namen in den Ranglisten. Wählst du keinen Namen, wird nichts gesendet. Du kannst diese Daten jederzeit unter Einstellungen → Datenschutz und Statistiken löschen.",
   "profileNameLocked": "Der Name kann nur einmal im Monat geändert werden. Ab dem {date} kannst du ihn wieder ändern.",
   "@profileNameLocked": {"placeholders": {"date": {"type": "String"}}},
   "profileNameOnceMonth": "Der gewählte Name kann nur einmal im Monat geändert werden.",
@@ -530,5 +530,12 @@
   "profileLost": "Niederlagen",
   "profileWinsCount": "{n} Siege",
   "@profileWinsCount": {"placeholders": {"n": {"type": "int"}}},
-  "weeklyLabelMostGames": "Meiste verschiedene Spiele"
+  "weeklyLabelMostGames": "Meiste verschiedene Spiele",
+  "deleteGameDataTitle": "Meine Spieldaten löschen",
+  "deleteGameDataSubtitle": "Benutzername, Profil und Ranglisten online",
+  "deleteGameDataConfirm": "Benutzername, Profil und Ranglisten löschen? Das kann nicht rückgängig gemacht werden und der Name wird wieder frei. Rekorde auf dem Handy bleiben.",
+  "deleteGameDataYes": "Löschen",
+  "deleteGameDataCancel": "Abbrechen",
+  "deleteGameDataDone": "Spieldaten gelöscht",
+  "deleteGameDataFailed": "Löschen gerade nicht möglich: Verbindung prüfen."
 }
