@@ -3,6 +3,7 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/schedule_repository.dart';
@@ -22,7 +23,7 @@ class WidgetTrip {
   const WidgetTrip(this.departure, this.arrival);
 }
 
-/// Prepara per il widget Android le prossime corse di "Casa" e "Fermata
+/// Prepara per il widget (Android e iOS) le prossime corse di "Casa" e "Fermata
 /// abituale" e le salva in SharedPreferences, dove il widget le legge anche
 /// quando l'app è chiusa. Copre 72 ore, quindi resta valido per qualche giorno.
 class WidgetSync with WidgetsBindingObserver {
@@ -40,7 +41,10 @@ class WidgetSync with WidgetsBindingObserver {
   /// la schermata giusta anche con l'app già aperta.
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  static const _iosGroup = 'group.app.lumelabs.bustarragona';
+
+  bool get _ios => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  bool get _supported => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || _ios);
 
   void start() {
     if (!_supported || _started) return;
@@ -49,6 +53,11 @@ class WidgetSync with WidgetsBindingObserver {
     MyPlacesController.instance.addListener(sync);
     LocaleController.instance.addListener(sync);
     ThemeController.instance.addListener(sync); // il widget segue il tema scelto
+    if (_ios) {
+      HomeWidget.setAppGroupId(_iosGroup);
+      sync();
+      return;
+    }
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'open') _open(call.arguments as String?);
     });
@@ -221,6 +230,11 @@ class WidgetSync with WidgetsBindingObserver {
             route(l.goToUsual, home.id, usual.id),
           ],
         };
+      }
+      if (_ios) {
+        await HomeWidget.saveWidgetData<String>(_prefKey, jsonEncode(data));
+        await HomeWidget.updateWidget(iOSName: 'NextBusWidget');
+        return;
       }
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_prefKey, jsonEncode(data));

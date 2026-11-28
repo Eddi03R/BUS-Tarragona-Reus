@@ -57,8 +57,9 @@ JSON
 # GoogleService-Info.plist nel target Runner + firma automatica con il team Apple.
 cp ios_config/GoogleService-Info.plist ios/Runner/GoogleService-Info.plist
 gem install xcodeproj --no-document >/dev/null
-TEAM_ID="$TEAM_ID" ruby <<'RUBY'
+TEAM_ID="$TEAM_ID" BUNDLE_ID="$BUNDLE_ID" ruby <<'RUBY'
 require 'xcodeproj'
+require 'fileutils'
 proj = Xcodeproj::Project.open('ios/Runner.xcodeproj')
 target = proj.targets.find { |t| t.name == 'Runner' }
 group = proj.main_group.find_subpath('Runner', true)
@@ -81,6 +82,39 @@ File.write('ios/Runner/Runner.entitlements', <<~PLIST)
 PLIST
 group.new_file('Runner.entitlements')
 target.build_configurations.each { |c| c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'Runner/Runner.entitlements' }
+
+# Widget iOS (WidgetKit): estensione "NextBusWidget" + App Group condiviso con l'app.
+FileUtils.mkdir_p('ios/NextBusWidget')
+%w[NextBusWidget.swift Info.plist NextBusWidget.entitlements].each { |f| FileUtils.cp("ios_config/widget/#{f}", "ios/NextBusWidget/#{f}") }
+app_ent = File.read('ios/Runner/Runner.entitlements').sub('</dict>', "  <key>com.apple.security.application-groups</key>\n  <array><string>group.app.lumelabs.bustarragona</string></array>\n</dict>")
+File.write('ios/Runner/Runner.entitlements', app_ent)
+wt = proj.new_target(:app_extension, 'NextBusWidget', :ios, '15.0')
+wg = proj.main_group.new_group('NextBusWidget', 'NextBusWidget')
+wt.add_file_references([wg.new_file('NextBusWidget.swift')])
+wg.new_file('Info.plist'); wg.new_file('NextBusWidget.entitlements')
+gen = proj.files.find { |f| f.path.to_s.end_with?('Generated.xcconfig') }
+wt.build_configurations.each do |c|
+  c.base_configuration_reference = gen if gen
+  c.build_settings.merge!(
+    'PRODUCT_BUNDLE_IDENTIFIER' => ENV['BUNDLE_ID'] + '.NextBusWidget',
+    'INFOPLIST_FILE' => 'NextBusWidget/Info.plist',
+    'CODE_SIGN_ENTITLEMENTS' => 'NextBusWidget/NextBusWidget.entitlements',
+    'DEVELOPMENT_TEAM' => ENV['TEAM_ID'], 'CODE_SIGN_STYLE' => 'Automatic',
+    'SWIFT_VERSION' => '5.0', 'TARGETED_DEVICE_FAMILY' => '1', 'IPHONEOS_DEPLOYMENT_TARGET' => '15.0',
+    'MARKETING_VERSION' => '$(FLUTTER_BUILD_NAME)', 'CURRENT_PROJECT_VERSION' => '$(FLUTTER_BUILD_NUMBER)',
+    'SKIP_INSTALL' => 'YES', 'LD_RUNPATH_SEARCH_PATHS' => '$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks',
+    'PRODUCT_NAME' => '$(TARGET_NAME)', 'ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME' => ''
+  )
+end
+target.add_dependency(wt)
+embed = proj.new(Xcodeproj::Project::Object::PBXCopyFilesBuildPhase)
+embed.name = 'Embed Foundation Extensions'
+embed.symbol_dst_subfolder_spec = :plug_ins
+bf = embed.add_file_reference(wt.product_reference)
+bf.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
+# prima degli script di Flutter (altrimenti "Cycle inside Runner")
+idx = target.build_phases.index { |ph| ph.respond_to?(:shell_script) } || target.build_phases.length
+target.build_phases.insert(idx, embed)
 proj.save
 RUBY
 echo "iOS pronto"
