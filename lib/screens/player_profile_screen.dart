@@ -338,30 +338,32 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
     }
     final myCh = GameStats.instance.value('wk${_week}_ch');
 
-    // ordine di disposizione: 2°, 1°, 3°
+    // ordine di disposizione: 2°, 1°, 3°; i tre gradini ci sono sempre (vuoti = "—")
     Widget pod(int rank) {
-      if (rank >= podium.length) return const Expanded(child: SizedBox());
-      final r = podium[rank];
-      final first = rank == 0;
-      final me = r.uid == _lb.myUid;
+      final r = rank < podium.length ? podium[rank] : null;
+      const steps = [Color(0xFFFBE3B0), Color(0xFFE3E6EB), Color(0xFFF1D3BC)]; // oro, argento, bronzo
+      const ink = [Color(0xFF4A3300), Color(0xFF2E3640), Color(0xFF4A2A12)];
+      const medal = [Color(0xFFB77900), Color(0xFF6B7684), Color(0xFFA0582A)];
+      final me = r != null && r.uid == _lb.myUid;
       return Expanded(
-        flex: first ? 12 : 10,
         child: Container(
-          padding: EdgeInsets.fromLTRB(4, 10, 4, first ? 16 : 10),
+          height: const [118.0, 96.0, 80.0][rank],
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 6),
           decoration: BoxDecoration(
-            color: first ? const Color(0xFFFBE3B0) : scheme.surfaceContainerHighest,
+            color: r == null ? scheme.surfaceContainerHighest : steps[rank],
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
             border: me ? Border.all(color: scheme.primary, width: 2) : null,
           ),
           child: Column(children: [
             Text('${rank + 1}',
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFFB77900))),
-            Text(r.name,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: medal[rank])),
+            Text(r?.name ?? '—',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: first ? const Color(0xFF4A3300) : null)),
-            Text(l.profileWinsCount(r.ch),
-                style: TextStyle(fontSize: 12, color: first ? const Color(0xFF4A3300) : scheme.onSurfaceVariant)),
+                style: TextStyle(
+                    fontSize: 13, fontWeight: FontWeight.w700, color: r == null ? scheme.onSurfaceVariant : ink[rank])),
+            if (r != null)
+              Text(l.profileWinsCount(r.ch), maxLines: 1, style: TextStyle(fontSize: 12, color: ink[rank])),
           ]),
         ),
       );
@@ -377,16 +379,13 @@ class _PlayerProfileScreenState extends State<PlayerProfileScreen> {
         const SizedBox(height: 8),
         Text(l.challengeText(gameTitle(l, game), level)),
         const SizedBox(height: 12),
-        if (podium.isEmpty)
-          Text(l.weeklyEmpty, style: TextStyle(color: scheme.onSurfaceVariant))
-        else
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            pod(1),
-            const SizedBox(width: 8),
-            pod(0),
-            const SizedBox(width: 8),
-            pod(2),
-          ]),
+        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          pod(1),
+          const SizedBox(width: 8),
+          pod(0),
+          const SizedBox(width: 8),
+          pod(2),
+        ]),
         const SizedBox(height: 10),
         if (_lb.name == null)
           Text(l.challengeNoName, style: TextStyle(color: scheme.onSurfaceVariant))
