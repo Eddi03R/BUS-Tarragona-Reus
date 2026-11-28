@@ -85,12 +85,12 @@ target.build_configurations.each { |c| c.build_settings['CODE_SIGN_ENTITLEMENTS'
 
 # Widget iOS (WidgetKit): estensione "NextBusWidget" + App Group condiviso con l'app.
 FileUtils.mkdir_p('ios/NextBusWidget')
-%w[NextBusWidget.swift Info.plist NextBusWidget.entitlements].each { |f| FileUtils.cp("ios_config/widget/#{f}", "ios/NextBusWidget/#{f}") }
+%w[NextBusWidget.swift LeaderboardWidget.swift WidgetBundle.swift Info.plist NextBusWidget.entitlements].each { |f| FileUtils.cp("ios_config/widget/#{f}", "ios/NextBusWidget/#{f}") }
 app_ent = File.read('ios/Runner/Runner.entitlements').sub('</dict>', "  <key>com.apple.security.application-groups</key>\n  <array><string>group.app.lumelabs.bustarragona</string></array>\n</dict>")
 File.write('ios/Runner/Runner.entitlements', app_ent)
 wt = proj.new_target(:app_extension, 'NextBusWidget', :ios, '15.0')
 wg = proj.main_group.new_group('NextBusWidget', 'NextBusWidget')
-wt.add_file_references([wg.new_file('NextBusWidget.swift')])
+wt.add_file_references(%w[NextBusWidget.swift LeaderboardWidget.swift WidgetBundle.swift].map { |f| wg.new_file(f) })
 wg.new_file('Info.plist'); wg.new_file('NextBusWidget.entitlements')
 gen = proj.files.find { |f| f.path.to_s.end_with?('Generated.xcconfig') }
 wt.build_configurations.each do |c|

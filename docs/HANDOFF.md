@@ -126,6 +126,12 @@ Il passaggio in produzione di iOS lo fa l'utente. Poi avvisarlo con "fatto". Se 
 - Le schermate sono dell'app vera, ma "Android" solo come formato: `tools/store_screenshots/android_shots_test.dart` (1080x2400, 411x914 dp) → `/tmp/shots-android`; poi `python3 tools/brag-video-android/prepare_shots.py` ridisegna le scritte dei pulsanti (nei test escono come blocchi) e scrive i webp in `tools/brag-video-android/assets/shots`. Cornice del telefono, foro della fotocamera, barra di stato e gesto "home" sono HTML/CSS. Servono `pip install pillow numpy scipy`.
 - Tema: scuro, Halloween, Natale, GTA 6; giochi: elenco (25), Briscola, Corsa del minibus (notte), Travasa i colori con il pulsante "Ask for a hint".
 
+## 0l. WIDGET iOS E CLASSIFICA, SKILL security-audit (2026-11-28, NON ancora rilasciato né provato)
+
+- **Widget iOS "Prossimo bus"** (WidgetKit): sorgenti in `ios_config/widget/` (`NextBusWidget.swift`, `LeaderboardWidget.swift`, `WidgetBundle.swift`, Info.plist, entitlements). `tools/ios_setup.sh` crea il target `NextBusWidget` (bundle `app.lumelabs.bustarragona.NextBusWidget`), l'App Group `group.app.lumelabs.bustarragona` e l'embedding. Dart scrive il JSON nell'App Group con `home_widget` (`WidgetSync`). Mostra le prossime 2 corse (piccolo = prima rotta, medio = tutte e due), colori del tema. **Non provato**: se la firma fallisce, registrare sul portale Apple l'App ID dell'estensione e l'App Group.
+- **Widget "Classifica"** (piccolo 2x2 e medio 4x2, Android + iOS): top 3 per vittorie della settimana (+ top 3 della sfida nel medio) e la tua posizione. Dati: `WidgetSync.boardData`/`syncBoard` (legge Firestore al massimo 1 volta/minuto, pref `lb_widget_data`). Android: `LeaderboardWidgetProvider.kt`, layout `lb_widget_*.xml`; un tocco apre il profilo (`widget_target=profile`). Test: `test/board_widget_test.dart`.
+- **Skill `security-audit`** (Cloudflare, MIT) in `.claude/skills/security-audit/`: fuori dalle build come il resto di `.claude/`. Report dell'audit in `~/security-audit-skill/bus-tarragona-reus/run-1`.
+
 ## 1. Progetto in breve
 
 - **App Flutter** (web + Android) che pianifica viaggi sulla linea Reus–Tarragona (Monbus/e4) per studenti Erasmus. Repo GitHub: `Eddi03R/BUS-Tarragona-Reus`, branch principale `master`.
@@ -229,7 +235,7 @@ Stato (storico): v1.0.0+48 era pubblicata; la versione corrente è nel `pubspec.
 
 ## 6. Cose in sospeso / decisioni aperte
 
-0. **Widget iOS**: non esiste (solo Android, sez. 0e). Servirebbe un'estensione WidgetKit in Swift, un App Group condiviso con l'app, e l'aggiunta del target in `tools/ios_setup.sh` (la cartella `ios/` si rigenera a ogni build) con relativi profili di firma; non provabile in locale, da verificare con una build TestFlight. Proposta all'utente: versione minima con le prossime 2 corse della linea abituale, senza pulsanti. In attesa della sua risposta.
+0. **Widget iOS**: scritto (sez. 0l), da verificare con una build TestFlight. Vecchia nota: Servirebbe un'estensione WidgetKit in Swift, un App Group condiviso con l'app, e l'aggiunta del target in `tools/ios_setup.sh` (la cartella `ios/` si rigenera a ogni build) con relativi profili di firma; non provabile in locale, da verificare con una build TestFlight. Proposta all'utente: versione minima con le prossime 2 corse della linea abituale, senza pulsanti. In attesa della sua risposta.
 
 1. **Fermata di ritorno da Flash Back (notte)**: nei dati notturni (NT2/NT3, da reusdigital.cat ed empresaplana.cat) Plaça Europa è solo fermata **di andata**; per tornare a Tarragona (NT3) il bus passa da Av. Andorra (H10 Salou Princess) e C/ Amposta, per Reus (NT2) la corsa parte da C/ Barcelona (Bar Bus). L'utente ha detto di **lasciar stare per ora** (potrebbe fermare davanti al locale senza essere negli orari, come La Cage).
 2. **Link ESN Tarragona**: da aggiungere quando disponibile.

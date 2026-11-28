@@ -91,11 +91,11 @@ class NextBusWidgetProvider : AppWidgetProvider() {
         }
 
         /** Colori del widget (dal tema dell'app, scelti con chiaro/scuro del telefono se serve). */
-        private class Pal(
+        internal class Pal(
             val bg: Int, val text: Int, val muted: Int, val accent: Int, val btnBg: Int, val btnFg: Int,
         )
 
-        private fun palette(context: Context, data: JSONObject?): Pal {
+        internal fun palette(context: Context, data: JSONObject?): Pal {
             val theme = data?.optJSONObject("theme")
             if (theme != null) {
                 val night = when (theme.optString("follow", "system")) {
@@ -139,7 +139,7 @@ class NextBusWidgetProvider : AppWidgetProvider() {
             }
         }
 
-        private fun openApp(context: Context, code: Int, target: String?): PendingIntent {
+        internal fun openApp(context: Context, code: Int, target: String?): PendingIntent {
             val open = Intent(context, MainActivity::class.java)
             if (target != null) open.putExtra("widget_target", target)
             return PendingIntent.getActivity(

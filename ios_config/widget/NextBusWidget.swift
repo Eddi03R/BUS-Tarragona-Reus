@@ -3,7 +3,7 @@ import SwiftUI
 
 // Widget "Prossimo bus": legge il JSON scritto dall'app (stesso formato del widget Android)
 // nell'App Group e mostra le prossime corse. Le corse sono già calcolate dall'app per 72 ore.
-private let appGroup = "group.app.lumelabs.bustarragona"
+let appGroup = "group.app.lumelabs.bustarragona"
 
 struct Palette {
     let bg, text, muted, accent: Color
@@ -126,7 +126,6 @@ struct WidgetBackground: ViewModifier {
     }
 }
 
-@main
 struct NextBusWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "NextBusWidget", provider: Provider()) { NextBusView(e: $0) }
