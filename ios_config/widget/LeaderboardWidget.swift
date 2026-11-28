@@ -58,13 +58,15 @@ struct LbView: View {
         }
     }
 
-    func rowView(_ r: LbRow, _ i: Int) -> some View {
-        HStack(spacing: 6) {
+    func rowView(_ r: LbRow, _ i: Int, compact: Bool = false) -> some View {
+        HStack(spacing: compact ? 4 : 6) {
             Text("\(i + 1)").font(.caption2.bold()).foregroundColor(i == 0 ? Color(red: 0.85, green: 0.64, blue: 0.1) : p.muted)
-                .frame(width: 12)
-            Text(String(r.name.prefix(1)).uppercased()).font(.system(size: 10, weight: .bold)).foregroundColor(p.accent)
-                .frame(width: 20, height: 20).background(Circle().fill(p.accent.opacity(0.25)))
-            Text(r.name).font(.footnote).foregroundColor(p.text).lineLimit(1)
+                .frame(width: 10)
+            if !compact {
+                Text(String(r.name.prefix(1)).uppercased()).font(.system(size: 10, weight: .bold)).foregroundColor(p.accent)
+                    .frame(width: 20, height: 20).background(Circle().fill(p.accent.opacity(0.25)))
+            }
+            Text(r.name).font(.footnote).foregroundColor(p.text).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 2)
             Text("\(r.value)").font(.footnote.bold()).foregroundColor(p.text)
         }
@@ -81,18 +83,22 @@ struct LbView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("🏆 \(e.title)").font(.caption2.bold()).foregroundColor(p.accent).lineLimit(1)
+            HStack(alignment: .firstTextBaseline) {
+                Text("🏆 \(e.title)").font(.caption2.bold()).foregroundColor(p.accent).lineLimit(1).minimumScaleFactor(0.7)
+                if family == .systemSmall, let r = e.wins.myRank {
+                    Spacer(minLength: 2)
+                    Text("#\(r)").font(.headline.bold()).foregroundColor(p.accent)
+                }
+            }
             if e.wins.rows.isEmpty {
                 Text(e.empty).font(.footnote).foregroundColor(p.text)
             } else if family == .systemSmall {
-                Text(e.wins.myRank.map { "#\($0)" } ?? "—").font(.system(size: 28, weight: .bold)).foregroundColor(p.accent)
-                ForEach(Array(e.wins.rows.enumerated()), id: \.offset) { rowView($1, $0) }
+                ForEach(Array(e.wins.rows.enumerated()), id: \.offset) { rowView($1, $0, compact: true) }
             } else {
                 HStack(alignment: .top, spacing: 12) { board(e.winsLabel, e.wins); board(e.game, e.ch) }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(12)
         .background(p.bg)
         .modifier(WidgetBackground(color: p.bg))
     }

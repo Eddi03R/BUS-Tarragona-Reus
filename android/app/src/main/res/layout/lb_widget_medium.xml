@@ -278,7 +278,8 @@
     </FrameLayout>
             </LinearLayout>
 
-            <View
+            <!-- spazio tra le colonne: View semplice non è ammessa nei widget (RemoteViews) -->
+            <FrameLayout
                 android:layout_width="12dp"
                 android:layout_height="1dp" />
 

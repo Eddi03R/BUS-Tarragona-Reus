@@ -113,7 +113,6 @@ struct NextBusView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(12)
         .background(p.bg)
         .modifier(WidgetBackground(color: p.bg))
     }
@@ -122,7 +121,8 @@ struct NextBusView: View {
 struct WidgetBackground: ViewModifier {
     let color: Color
     func body(content: Content) -> some View {
-        if #available(iOS 17.0, *) { content.containerBackground(color, for: .widget) } else { content }
+        // da iOS 17 il sistema aggiunge già i margini: niente padding doppio
+        if #available(iOS 17.0, *) { content.containerBackground(color, for: .widget) } else { content.padding(12) }
     }
 }
 
