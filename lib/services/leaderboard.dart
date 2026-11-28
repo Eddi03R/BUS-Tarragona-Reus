@@ -28,9 +28,12 @@ class WeekRow {
   factory WeekRow.fromDoc(String uid, Map<String, dynamic> d) => WeekRow(
         uid,
         '${d['name'] ?? '?'}',
-        (d['games'] as num?)?.toInt() ?? 0,
-        (d['ch'] as num?)?.toInt() ?? 0,
-        {for (final e in ((d['wins'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt()},
+        d['games'] is num ? (d['games'] as num).toInt() : 0,
+        d['ch'] is num ? (d['ch'] as num).toInt() : 0,
+        {
+          for (final e in ((d['wins'] is Map ? d['wins'] as Map : null) ?? const {}).entries)
+            if (e.value is num) '${e.key}': (e.value as num).toInt(),
+        },
       );
 }
 
@@ -160,7 +163,7 @@ class Leaderboard extends ChangeNotifier {
       // un cambio più di una volta al mese (limits/{uid} va scritto insieme al nome)
       final batch = db.batch();
       batch.set(db.doc('limits/$uid'),
-          {'changed': FieldValue.serverTimestamp(), 'renames': old == null ? 0 : _renames + 1});
+          {'changed': FieldValue.serverTimestamp(), 'renames': old == null ? 0 : _renames + 1, 'name': n.toLowerCase()});
       if (old != null && old.toLowerCase() != n.toLowerCase()) {
         batch.delete(db.doc('names/${old.toLowerCase()}'));
       }
@@ -231,10 +234,57 @@ class Leaderboard extends ChangeNotifier {
     try {
       await _uid();
       final snap = await FirebaseFirestore.instance.collection('weeks/$week/players').limit(300).get().timeout(const Duration(seconds: 8));
-      return [for (final d in snap.docs) WeekRow.fromDoc(d.id, d.data())];
+      // una riga malformata si salta, non rompe la classifica di tutti
+      final rows = <WeekRow>[];
+      for (final d in snap.docs) {
+        try {
+          rows.add(WeekRow.fromDoc(d.id, d.data()));
+        } catch (_) {}
+      }
+      return rows;
     } catch (e) {
       debugPrint('Leaderboard fetch: $e');
       return null;
+    }
+  }
+
+  /// "Elimina i miei dati di gioco": toglie da Firestore profilo, righe delle
+  /// settimane (ultimo anno), nome prenotato e accesso anonimo. Restano sul
+  /// telefono solo i conteggi locali. true se è andato a buon fine.
+  Future<bool> deleteMyData() async {
+    try {
+      final user = available ? FirebaseAuth.instance.currentUser : null;
+      if (user != null) {
+        final db = FirebaseFirestore.instance;
+        final uid = user.uid;
+        final w = weekOf(DateTime.now());
+        final batch = db.batch();
+        batch.delete(db.doc('players/$uid'));
+        for (var i = 0; i <= 53; i++) {
+          batch.delete(db.doc('weeks/${w - i}/players/$uid'));
+        }
+        if (name != null) {
+          batch.delete(db.doc('names/${name!.toLowerCase()}'));
+        }
+        await batch.commit().timeout(const Duration(seconds: 8));
+        // il limite dei cambi resta (solo data e conteggio), senza il nome
+        try {
+          await db.doc('limits/$uid').update({'name': ''}).timeout(const Duration(seconds: 8));
+        } catch (_) {}
+        await user.delete();
+      }
+      final prefs = await SharedPreferences.getInstance();
+      for (final k in [_nameKey, _changedKey, _renamesKey]) {
+        await prefs.remove(k);
+      }
+      name = null;
+      _nameChanged = null;
+      _renames = 0;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      debugPrint('Leaderboard delete: $e');
+      return false;
     }
   }
 

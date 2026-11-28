@@ -10,6 +10,7 @@ import '../services/review_prompt.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/analytics_service.dart';
 import '../services/game_sound.dart';
+import '../services/leaderboard.dart';
 import '../services/tutorial_controller.dart';
 import '../services/locale_controller.dart';
 import '../services/location_controller.dart';
@@ -793,7 +794,7 @@ class PrivacySettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return _SubPage(
       title: AppLocalizations.of(context)!.privacyAndStats,
-      listenable: Listenable.merge([AnalyticsService.instance, AdsController.instance]),
+      listenable: Listenable.merge([AnalyticsService.instance, AdsController.instance, Leaderboard.instance]),
       builder: (context, l) {
         final sub = Theme.of(context).colorScheme.onSurfaceVariant;
         return [
@@ -824,10 +825,37 @@ class PrivacySettingsScreen extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen()),
             ),
           ),
+          if (Leaderboard.instance.name != null)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.delete_outline_rounded),
+              title: Text(l.deleteGameDataTitle),
+              subtitle: Text(l.deleteGameDataSubtitle, style: TextStyle(fontSize: 12, color: sub)),
+              onTap: () => _deleteGameData(context, l),
+            ),
         ];
       },
     );
   }
+}
+
+Future<void> _deleteGameData(BuildContext context, AppLocalizations l) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.deleteGameDataTitle),
+      content: Text(l.deleteGameDataConfirm),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.deleteGameDataCancel)),
+        TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.deleteGameDataYes)),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  final done = await Leaderboard.instance.deleteMyData();
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(done ? l.deleteGameDataDone : l.deleteGameDataFailed)));
 }
 
 // ============================================================== INFORMAZIONI

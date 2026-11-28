@@ -515,7 +515,7 @@
   "challengeLast": "Setmana passada ({game}, {level}): va guanyar {name} amb {n} partides guanyades",
   "@challengeLast": {"placeholders": {"game": {"type": "String"}, "level": {"type": "String"}, "name": {"type": "String"}, "n": {"type": "int"}}},
   "privacySection7Title": "Perfil i classificacions",
-  "privacyPolicyP7": "Si tries un nom d'usuari per a les classificacions dels jocs, el nom, els trofeus i les partides guanyades/perdudes es desen a Firebase (Google) amb un identificador anònim, sense correu ni contrasenya. Els altres jugadors veuen el nom a les classificacions. Si no tries cap nom, no s'envia res.",
+  "privacyPolicyP7": "Si tries un nom d'usuari per a les classificacions dels jocs, el nom, els trofeus i les partides guanyades/perdudes es desen a Firebase (Google) amb un identificador anònim, sense correu ni contrasenya. Els altres jugadors veuen el nom a les classificacions. Si no tries cap nom, no s'envia res. Pots eliminar aquestes dades en qualsevol moment a Configuració → Privacitat i estadístiques.",
   "profileNameLocked": "El nom només es pot canviar un cop al mes. Podràs tornar a canviar-lo a partir del {date}.",
   "@profileNameLocked": {"placeholders": {"date": {"type": "String"}}},
   "profileNameOnceMonth": "Un cop triat, el nom només es pot canviar un cop al mes.",
@@ -530,5 +530,12 @@
   "profileLost": "Perdudes",
   "profileWinsCount": "{n} guanyades",
   "@profileWinsCount": {"placeholders": {"n": {"type": "int"}}},
-  "weeklyLabelMostGames": "Més jocs diferents"
+  "weeklyLabelMostGames": "Més jocs diferents",
+  "deleteGameDataTitle": "Elimina les meves dades de joc",
+  "deleteGameDataSubtitle": "Nom d'usuari, perfil i classificacions desats en línia",
+  "deleteGameDataConfirm": "Vols eliminar el nom, el perfil i les classificacions? No es pot desfer i el nom tornarà a estar lliure. Els rècords del telèfon es mantenen.",
+  "deleteGameDataYes": "Elimina",
+  "deleteGameDataCancel": "Cancel·la",
+  "deleteGameDataDone": "Dades de joc eliminades",
+  "deleteGameDataFailed": "No s'ha pogut eliminar ara: comprova la connexió."
 }

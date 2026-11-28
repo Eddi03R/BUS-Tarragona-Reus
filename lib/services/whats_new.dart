@@ -16,12 +16,14 @@ class WhatsNew {
 
   /// Edizione delle novità: si alza quando si riscrive la voce di una versione
   /// già uscita senza cambiarne il numero, così l'avviso ricompare una volta.
-  static const revision = 2;
+  static const revision = 3;
 
   /// Novità per versione (senza numero di build): lingua → punti elenco.
   static const Map<String, Map<String, List<String>>> entries = {
     '1.0.2': {
       'it': [
+        'Nuovo widget Classifica per la schermata Home (piccolo e medio); su iPhone arriva anche il widget Prossimo bus.',
+        'Puoi eliminare i tuoi dati di gioco da Impostazioni → Privacy e statistiche.',
         'Classifiche dei giochi: tocca l\'icona profilo, scegli un nome utente e confrontati con gli altri giocatori.',
         'Sfida della settimana: ogni settimana un gioco diverso, vince chi fa più vittorie.',
         'Il tuo profilo: livello, trofei e vinte/perse per ogni gioco.',
@@ -29,6 +31,8 @@ class WhatsNew {
         'Tre giochi nuovi: Mastermind, Impiccato e Travasa i colori, con una canzoncina per ogni gioco.',
       ],
       'en': [
+        'New Leaderboard widget for your home screen (small and medium); on iPhone the Next bus widget arrives too.',
+        'You can delete your game data in Settings → Privacy and statistics.',
         'Game rankings: tap the profile icon, pick a username and compare yourself with other players.',
         'Challenge of the week: a different game every week, the most wins takes it.',
         'Your profile: level, trophies and wins/losses for every game.',
@@ -36,6 +40,8 @@ class WhatsNew {
         'Three new games: Mastermind, Hangman and Water Sort, with a tune for every game.',
       ],
       'es': [
+        'Nuevo widget Clasificación para la pantalla de inicio (pequeño y mediano); en iPhone llega también el widget Próximo bus.',
+        'Puedes eliminar tus datos de juego en Ajustes → Privacidad y estadísticas.',
         'Clasificaciones de los juegos: toca el icono de perfil, elige un nombre de usuario y compárate con otros jugadores.',
         'Reto de la semana: cada semana un juego distinto, gana quien consigue más victorias.',
         'Tu perfil: nivel, trofeos y ganadas/perdidas de cada juego.',
@@ -43,6 +49,8 @@ class WhatsNew {
         'Tres juegos nuevos: Mastermind, Ahorcado y Ordena los colores, con una melodía para cada juego.',
       ],
       'ca': [
+        'Nou widget Classificació per a la pantalla d\'inici (petit i mitjà); a l\'iPhone arriba també el widget Proper bus.',
+        'Pots eliminar les teves dades de joc a Configuració → Privacitat i estadístiques.',
         'Classificacions dels jocs: toca la icona de perfil, tria un nom d\'usuari i compara\'t amb altres jugadors.',
         'Repte de la setmana: cada setmana un joc diferent, guanya qui fa més victòries.',
         'El teu perfil: nivell, trofeus i guanyades/perdudes de cada joc.',
@@ -50,6 +58,8 @@ class WhatsNew {
         'Tres jocs nous: Mastermind, Penjat i Ordena els colors, amb una cançó per a cada joc.',
       ],
       'de': [
+        'Neues Ranglisten-Widget für den Startbildschirm (klein und mittel); auf dem iPhone kommt auch das Widget Nächster Bus.',
+        'Du kannst deine Spieldaten unter Einstellungen → Datenschutz und Statistiken löschen.',
         'Ranglisten der Spiele: Tippe auf das Profilsymbol, wähle einen Benutzernamen und vergleiche dich mit anderen Spielern.',
         'Challenge der Woche: jede Woche ein anderes Spiel, die meisten Siege gewinnen.',
         'Dein Profil: Level, Trophäen und Siege/Niederlagen für jedes Spiel.',

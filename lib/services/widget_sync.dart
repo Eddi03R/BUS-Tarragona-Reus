@@ -162,9 +162,9 @@ class WidgetSync with WidgetsBindingObserver {
     _lastBoard = DateTime.now();
     try {
       final lb = Leaderboard.instance;
-      if (lb.name == null) return; // senza nome niente accesso anonimo né rete (privacy)
       final week = Leaderboard.weekOf(DateTime.now());
-      final rows = await lb.fetchWeek(week);
+      // senza nome niente accesso anonimo né rete (privacy): il widget mostra solo l'invito
+      final rows = lb.name == null ? <WeekRow>[] : await lb.fetchWeek(week);
       if (rows == null) return; // offline: restano gli ultimi dati
       final l = await _l10n();
       final (game, diff) = Leaderboard.challengeFor(week);
@@ -174,7 +174,7 @@ class WidgetSync with WidgetsBindingObserver {
           'title': l.weeklyTitle,
           'wins': l.profileWon,
           'game': '${gameTitle(l, game)} · ${difficultyLabel(l, diff)}',
-          'empty': l.weeklyEmpty,
+          'empty': lb.name == null ? l.challengeNoName : l.weeklyEmpty,
           'noName': l.challengeNoName,
         },
         'theme': themeData(),
