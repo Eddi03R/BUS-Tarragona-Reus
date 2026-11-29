@@ -43,11 +43,19 @@ jobs:
       - name: Flutter pub get
         run: flutter pub get
 
-      - name: Build (senza firma)
+      # Con upload=false è la sola compilazione (controllo). Con upload=true l'archivio compila
+      # già da solo: qui basta preparare la configurazione (evita di compilare due volte, ~8 min macOS x10).
+      - name: Prepara / compila (senza firma)
         run: |
           NAME=$(grep '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
-          flutter build ios --release --no-codesign \
-            --build-name "$NAME" --build-number "${{ github.run_number }}"
+          if [ "${{ inputs.upload }}" = "true" ]; then
+            flutter build ios --config-only --release --no-codesign \
+              --build-name "$NAME" --build-number "${{ github.run_number }}"
+            if [ -f ios/Podfile ]; then (cd ios && pod install); fi
+          else
+            flutter build ios --release --no-codesign \
+              --build-name "$NAME" --build-number "${{ github.run_number }}"
+          fi
 
       - name: Chiave App Store Connect
         if: ${{ inputs.upload }}
