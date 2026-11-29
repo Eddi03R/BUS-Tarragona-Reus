@@ -1,4 +1,4 @@
-# HANDOFF — ErasBus Tarragona (aggiornato al 2026-11-28, versione 1.0.2+91; sito, Android e iOS (TestFlight, build 20) con classifiche, profilo e aiuti nei giochi; Android approvato su Google Play)
+# HANDOFF — ErasBus Tarragona (aggiornato al 2026-11-29; sito 2026-11-29, Android 1.0.2+93 (test interni/chiusi), iOS TestFlight build 25 con widget, classifiche, profilo e aiuti nei giochi)
 
 Documento per iniziare una nuova sessione senza perdere il contesto. **Sezione 4 = tema giochi (il più recente e voluminoso).**
 
@@ -134,6 +134,12 @@ Il passaggio in produzione di iOS lo fa l'utente. Poi avvisarlo con "fatto". Se 
 - **Widget "Classifica"** (piccolo 2x2 e medio 4x2, Android + iOS): top 3 per vittorie della settimana (+ top 3 della sfida nel medio) e la tua posizione. Dati: `WidgetSync.boardData`/`syncBoard` (legge Firestore al massimo 1 volta/minuto, pref `lb_widget_data`). Android: `LeaderboardWidgetProvider.kt`, layout `lb_widget_*.xml`; un tocco apre il profilo (`widget_target=profile`). Test: `test/board_widget_test.dart`.
 - **Correzioni dall'audit (2026-11-28)**: regole Firestore più strette (formato e parolacce del nome, `limits/{uid}.name` = nome creato nello stesso batch, `hasOnly` e mappe solo con nomi di gioco, settimana corrente o precedente, `ch` ≤ 200); il client salta le righe malformate; "Elimina i miei dati di gioco" in Impostazioni → Privacy e statistiche (`Leaderboard.deleteMyData`: profilo, ultime 54 settimane, nome, accesso anonimo; `limits` resta senza nome). **Le regole vanno pubblicate (`deploy-firestore-rules.yml`) insieme all'app**: la nuova app scrive `name` in `limits`, che le regole vecchie rifiutano; le app vecchie non possono più scegliere un nome finché non si aggiornano.
 - **Skill `security-audit`** (Cloudflare, MIT) in `.claude/skills/security-audit/`: fuori dalle build come il resto di `.claude/`. Report dell'audit in `~/security-audit-skill/bus-tarragona-reus/run-1`.
+
+- **Rilascio 2026-11-28 sera (Android 1.0.2+93, iOS build 25)**: widget medio Android corretto (nei widget non si può usare `<View>`: errore "Impossibile caricare il widget"; ora `FrameLayout`), widget piccolo iOS compatto e senza padding doppio (da iOS 17 il sistema aggiunge già i margini), podio della "Sfida della settimana" sempre a 3 gradini (1° più alto, vuoti "—"; `player_profile_screen.dart`), `WhatsNew.revision = 3`. Il widget confronta le vittorie **totali** della settimana, l'app mostra il primo per categoria: non è un errore. Idea non fatta: classifica "più vittorie totali" anche in app.
+- **Sito (2026-11-29)**: link a **Google Play** accanto all'App Store (`store_links.dart` `playStoreUrl`; da Android solo Play, altrove entrambi, in Home e Impostazioni → Informazioni); `canonical`, `web/robots.txt`, `web/sitemap.xml` verso `https://erasbustarragona.app/`. Search Console segnalava "Pagina con reindirizzamento" per `http://erasbustarragona.app/` (normale) e indicizzava anche `www` e `http://www`: **da fare dall'utente su Cloudflare** una Redirect Rule `www.erasbustarragona.app` → `https://erasbustarragona.app` (301), poi inviare `sitemap.xml` in Search Console.
+- **Icona iOS a tema**: l'utente ha **deciso di no** (iOS mostra un avviso di sistema a ogni cambio icona). L'icona iOS resta unica.
+- **Minuti GitHub Actions**: vedi la regola "Risparmio minuti" in sez. 0 (piano 2.000 min/mese, al 90% il 2026-11-28; iOS è il costo principale perché macOS vale 10x). Le modifiche solo-sito (`deploy-web.yml` con `android:false`) costano poco.
+- **Audit**: dei 6 punti, corretti 1-5; il punto 6 (eliminare i dati) è in Impostazioni → Privacy e statistiche. Restano **da verificare in console**: App Check "Enforce" (Firestore, Authentication) e restrizioni delle chiavi API Firebase.
 
 ## 1. Progetto in breve
 
