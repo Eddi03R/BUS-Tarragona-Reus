@@ -480,14 +480,24 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Solo sul sito (non su Android): link all'app per iPhone.
+  /// Solo sul sito: link agli store. Da un telefono Android solo Google Play,
+  /// altrove App Store e Google Play.
   Widget _appStoreButton(AppLocalizations l, ColorScheme scheme) {
-    if (!kIsWeb || defaultTargetPlatform == TargetPlatform.android) return const SizedBox.shrink();
+    if (!kIsWeb) return const SizedBox.shrink();
+    final android = defaultTargetPlatform == TargetPlatform.android;
+    return Column(children: [
+      if (!android)
+        _storeLink(scheme, Icons.phone_iphone_rounded, l.appStoreTitle, l.appStoreSubtitle, appStoreUrl),
+      _storeLink(scheme, Icons.android_rounded, l.playStoreTitle, l.playStoreSubtitle, playStoreUrl),
+    ]);
+  }
+
+  Widget _storeLink(ColorScheme scheme, IconData icon, String title, String subtitle, String url) {
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
-        onTap: () => launchUrl(Uri.parse(appStoreUrl), mode: LaunchMode.externalApplication),
+        onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -496,16 +506,16 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           child: Row(
             children: [
-              Icon(Icons.phone_iphone_rounded, color: scheme.onSurface, size: 30),
+              Icon(icon, color: scheme.onSurface, size: 30),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l.appStoreTitle,
+                    Text(title,
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: scheme.onSurface)),
                     const SizedBox(height: 2),
-                    Text(l.appStoreSubtitle,
+                    Text(subtitle,
                         style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
                   ],
                 ),
