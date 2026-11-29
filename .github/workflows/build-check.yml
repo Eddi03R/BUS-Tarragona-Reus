@@ -1,9 +1,13 @@
 name: Build Check
 
-# Solo verifica: compila (analisi + web + APK Android) senza pubblicare nulla.
+# Solo verifica: compila (analisi + APK Android arm64; il web lo compilano già i Tests) senza pubblicare nulla.
 # Avvio manuale: Actions -> "Build Check" -> Run workflow (scegli il branch).
 on:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
@@ -15,10 +19,16 @@ jobs:
           flutter-version: '3.x'
           channel: stable
           cache: true
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties', 'pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
       - run: flutter pub get
       - name: Analyze (solo errori)
         run: flutter analyze lib --no-fatal-infos --no-fatal-warnings
-      - name: Build web
-        run: flutter build web --release
       - name: Build APK Android (firma di debug, nessun upload)
-        run: flutter build apk --release
+        run: flutter build apk --release --target-platform android-arm64
