@@ -1,0 +1,32 @@
+name: iOS Submit
+
+# Associa una build di TestFlight alla versione iOS e la invia alla revisione Apple (produzione).
+# Avvio manuale, solo quando l'utente lo chiede. Costa pochi minuti (Linux).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versione (es. 1.0.2)'
+        required: true
+      build:
+        description: 'Numero di build (es. 25)'
+        required: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chiave App Store Connect
+        run: |
+          mkdir -p ~/private_keys
+          echo "${{ secrets.APP_STORE_PRIVATE_KEY }}" > ~/private_keys/AuthKey_${{ secrets.APP_STORE_KEY_ID }}.p8
+      - name: Invia alla revisione
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_ISSUER_ID }}
+          VERSION_STRING: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ inputs.build }}
+        run: |
+          python3 -m venv .venv && . .venv/bin/activate && pip install --quiet pyjwt cryptography
+          ASC_KEY_PATH="$HOME/private_keys/AuthKey_${{ secrets.APP_STORE_KEY_ID }}.p8" python3 tools/ios_submit.py
