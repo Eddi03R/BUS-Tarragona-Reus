@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'game_common.dart';
+import 'game_art.dart';
 import 'rewarded_offer.dart';
 import 'logic/tictactoe_logic.dart';
 import '../services/game_sound.dart';
@@ -80,6 +81,13 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
       title: l.gameTicTacToe,
       celebrate: _winner == Mark.x,
       children: [
+        GameRecordScoreboard(
+          kind: GameKind.ticTacToe,
+          youTurn: !_over && !_thinking,
+          phoneTurn: _thinking,
+          youSub: 'X',
+          phoneSub: 'O',
+        ),
         StatusSlot(
           child: _over
               ? ResultBanner(
@@ -91,11 +99,7 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
                           ? ResultKind.lose
                           : ResultKind.neutral,
                 )
-              : Text(status,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w700)),
+              : GameChip(difficultyLabel(l, _difficulty)),
         ),
         const SizedBox(height: 16),
         AspectRatio(
@@ -173,7 +177,7 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
           HintButton(
               game: 'tictactoe',
               onGranted: () => setState(() => _hint = TicTacToeLogic.bestMove(List<Mark>.from(_board), Mark.x))),
-        GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

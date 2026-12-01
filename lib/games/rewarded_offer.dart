@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import '../services/analytics_service.dart';
 import '../services/ads_controller.dart';
+import 'game_common.dart' show GameHintAction;
 
 /// Aiuti nei giochi in cambio di una pubblicità con ricompensa (volontaria).
 /// Gratis per chi ha l'abbonamento "senza pubblicità" e dove le pubblicità non
@@ -95,9 +96,9 @@ class HelpButton extends StatelessWidget {
   }
 }
 
-/// Pulsante "Chiedi un aiuto" uguale in tutti i giochi che non hanno un aiuto
-/// proprio: chiede conferma (e la pubblicità se serve) e poi esegue [onGranted].
-/// Non compare se l'aiuto non si può offrire adesso.
+/// Aiuto uguale in tutti i giochi che non ne hanno uno proprio: compare come lampadina nella
+/// barra del titolo (la gestisce [GameScaffold]). Chiede conferma (e la pubblicità se serve)
+/// e poi esegue [onGranted]. Non compare se l'aiuto non si può offrire adesso.
 class HintButton extends StatelessWidget {
   final String game;
   final VoidCallback onGranted;
@@ -110,18 +111,11 @@ class HintButton extends StatelessWidget {
       listenable: AdsController.instance,
       builder: (context, _) => !RewardedOffer.available
           ? const SizedBox.shrink()
-          : Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: HelpButton(
-                freeIcon: Icons.lightbulb_outline_rounded,
-                label: l.rewardedHintButton,
-                onPressed: () async {
-                  final ok = await RewardedOffer.ask(context,
-                      game: game, action: 'hint', title: l.rewardedHintTitle, message: l.rewardedHintMessage);
-                  if (ok && context.mounted) onGranted();
-                },
-              ),
-            ),
+          : GameHintAction(onPressed: () async {
+              final ok = await RewardedOffer.ask(context,
+                  game: game, action: 'hint', title: l.rewardedHintTitle, message: l.rewardedHintMessage);
+              if (ok && context.mounted) onGranted();
+            }),
     );
   }
 }

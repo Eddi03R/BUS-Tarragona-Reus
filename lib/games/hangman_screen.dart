@@ -200,7 +200,7 @@ class HangmanScreenState extends State<HangmanScreen> with SingleTickerProviderS
               if (left.isNotEmpty) _guess(left[_rand.nextInt(left.length)]);
             },
           ),
-        GameButton(primary: over, onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

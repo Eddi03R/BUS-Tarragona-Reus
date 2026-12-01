@@ -208,7 +208,7 @@ class _FlappyScreenState extends State<FlappyScreen> with SingleTickerProviderSt
               onPressed: _offerRevive),
           const SizedBox(height: 10),
         ],
-        GameButton(onPressed: _reset, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _reset),
       ],
     );
   }

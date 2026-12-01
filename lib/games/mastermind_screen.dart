@@ -227,8 +227,7 @@ class _MastermindScreenState extends State<MastermindScreen> {
                       if (i >= 0) _cur[i] = _code[i];
                     })),
         ],
-        GameButton(
-            primary: over, onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

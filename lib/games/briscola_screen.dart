@@ -117,8 +117,6 @@ class _BriscolaScreenState extends State<BriscolaScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    final wins = GameStats.instance.value(_winsKey);
     final res = _g.winner;
 
     final Widget status;
@@ -128,12 +126,8 @@ class _BriscolaScreenState extends State<BriscolaScreen> {
         text: res == null ? l.gameDraw : (res == 0 ? l.gameYouWin : l.gameYouLose),
         kind: res == null ? ResultKind.neutral : (res == 0 ? ResultKind.win : ResultKind.lose),
       );
-    } else if (_thinking) {
-      status = Text(l.gameThinking, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700));
-    } else if (_humanTurn) {
-      status = Text(l.gameYourTurn, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700));
     } else {
-      status = const SizedBox.shrink();
+      status = GameChip(difficultyLabel(l, widget.difficulty));
     }
 
     return GameScaffold(
@@ -141,17 +135,13 @@ class _BriscolaScreenState extends State<BriscolaScreen> {
       celebrate: _over && res == 0,
       guardBack: true,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(difficultyLabel(l, widget.difficulty),
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-            Text(l.gameWins(wins), style: TextStyle(color: scheme.onSurfaceVariant)),
-          ],
+        // i punti della mano in corso (non le partite vinte)
+        GameScoreboard(
+          you: _g.score[0],
+          phone: _g.score[1],
+          youTurn: !_over && _humanTurn && !_thinking,
+          phoneTurn: !_over && (_thinking || !_humanTurn),
         ),
-        const SizedBox(height: 4),
-        Text(l.briscolaScore(_g.score[0], _g.score[1]),
-            textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
         StatusSlot(child: status),
         LayoutBuilder(builder: (context, box) {
           final w = box.maxWidth;
@@ -291,8 +281,8 @@ class _BriscolaScreenState extends State<BriscolaScreen> {
         const SizedBox(height: 12),
         if (_humanTurn && !_peek)
           HintButton(game: 'briscola', onGranted: () => setState(() => _peek = true)),
+        GameNewAction(onPressed: _newGame),
       ],
-      bottom: GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
     );
   }
 }

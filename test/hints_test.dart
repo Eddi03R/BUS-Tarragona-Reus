@@ -21,6 +21,9 @@ import 'package:reus_tarragona_bus/games/wordle_screen.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Il suggerimento è una lampadina nella barra del titolo (tooltip "Chiedi un aiuto").
+final _hintBtn = find.byWidgetPredicate((w) => w is IconButton && w.tooltip == 'Chiedi un aiuto');
+
 Widget _app(Widget home) => MaterialApp(
       locale: const Locale('it'),
       supportedLocales: AppLocalizations.supportedLocales,
@@ -64,9 +67,8 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await t.pump(const Duration(milliseconds: 500));
       }
-      final btn = find.byType(HelpButton);
+      final btn = _hintBtn;
       expect(btn, findsOneWidget, reason: 'il pulsante di aiuto deve esserci');
-      await t.ensureVisible(btn);
       await t.tap(btn);
       await t.pump();
       await t.pump(const Duration(milliseconds: 300));
@@ -89,9 +91,9 @@ void main() {
     await t.ensureVisible(find.text('Inizia'));
     await t.tap(find.text('Inizia'));
     await t.pump(const Duration(milliseconds: 400));
-    final btn = find.byType(HelpButton);
+    await t.pump(); // la lampadina si registra nella barra a fine fotogramma
+    final btn = _hintBtn;
     expect(btn, findsOneWidget);
-    await t.ensureVisible(btn);
     await t.tap(btn);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.text('Continua'));
@@ -110,18 +112,19 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     final board = find.byType(GestureDetector).first;
     for (final d in const [Offset(-120, 0), Offset(120, 0), Offset(0, -120), Offset(0, 120)]) {
-      if (find.byType(HelpButton).evaluate().isNotEmpty) break;
+      if (_hintBtn.evaluate().isNotEmpty && t.widget<IconButton>(_hintBtn).onPressed != null) break;
       await t.drag(board, d);
       await t.pump(const Duration(milliseconds: 500));
     }
-    final btn = find.byType(HelpButton);
+    await t.pump();
+    final btn = _hintBtn;
     expect(btn, findsOneWidget, reason: 'dopo una mossa si può annullare');
-    await t.ensureVisible(btn);
     await t.tap(btn);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.text('Continua'));
     await t.pump(const Duration(milliseconds: 500));
-    expect(find.byType(HelpButton), findsNothing); // un solo annulla
+    await t.pump();
+    expect(t.widget<IconButton>(_hintBtn).onPressed, isNull); // un solo annulla: la lampadina si spegne
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
     await t.binding.setSurfaceSize(null);

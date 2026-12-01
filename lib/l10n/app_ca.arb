@@ -539,5 +539,6 @@
   "deleteGameDataDone": "Dades de joc eliminades",
   "deleteGameDataFailed": "No s'ha pogut eliminar ara: comprova la connexió.",
   "playStoreTitle": "Descarrega l'app per a Android",
-  "playStoreSubtitle": "Disponible a Google Play"
+  "playStoreSubtitle": "Disponible a Google Play",
+  "gamePhone": "Telèfon"
 }

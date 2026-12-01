@@ -141,6 +141,13 @@ Il passaggio in produzione di iOS lo fa l'utente. Poi avvisarlo con "fatto". Se 
 - **Minuti GitHub Actions**: vedi la regola "Risparmio minuti" in sez. 0 (piano 2.000 min/mese, al 90% il 2026-11-28; iOS è il costo principale perché macOS vale 10x). Le modifiche solo-sito (`deploy-web.yml` con `android:false`) costano poco.
 - **Audit**: dei 6 punti, corretti 1-5; il punto 6 (eliminare i dati) è in Impostazioni → Privacy e statistiche. Restano **da verificare in console**: App Check "Enforce" (Firestore, Authentication) e restrizioni delle chiavi API Firebase.
 
+## 0m. AREA DI GIOCO, PROPOSTA B (2026-12-01, fatta, NON rilasciata)
+
+- Scelta dell'utente: **proposta B** (mockup nell'artifact "Area di gioco"). **Suggerimento** (lampadina, con l'icona video se c'è la pubblicità) e **Nuova partita** (↻) sono icone nella **barra del titolo** di tutti i giochi; i pulsanti grandi sono spariti. Le schermate mettono tra i figli `GameNewAction(onPressed: …)` e `HintButton(...)`, che non disegnano nulla ma si registrano in `GameActions` (`game_common.dart`, creato da `GameScaffold`; registrazione a fine fotogramma, quindi nei test serve un `pump()` extra). Dopo che è comparsa, la lampadina resta (spenta quando l'aiuto non c'è).
+- **A fine partita** (`ResultBanner`) compare in fondo il pulsante "Nuova partita" (solo se la schermata ha `GameNewAction`; Bus e minibus, Frecce, Parola del giorno e simili non lo hanno).
+- **Tabellone "Tu / Telefono"** (`GameScoreboard`, `GameRecordScoreboard`): Tris (X/O), Dama, Scacchi, Battaglia navale con partite vinte/perse del gioco (profilo); Briscola con i punti della mano. Il giocatore di turno ha il bordo evidenziato; il messaggio di stato normale è stato sostituito da `GameChip` (difficoltà), restano solo risultato e avvisi (scacco, presa obbligatoria). Nuova stringa `gamePhone` (5 lingue).
+- Test: `hints_test.dart` aggiornato (cerca la lampadina per tooltip), nuovo `game_chrome_test.dart`. Verificato in locale: analyze senza errori, 245 test verdi. Non provato su telefono.
+
 ## 1. Progetto in breve
 
 - **App Flutter** (web + Android) che pianifica viaggi sulla linea Reus–Tarragona (Monbus/e4) per studenti Erasmus. Repo GitHub: `Eddi03R/BUS-Tarragona-Reus`, branch principale `master`.

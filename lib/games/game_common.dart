@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../services/game_sound.dart';
 import '../services/leaderboard.dart';
 import 'game_art.dart';
+import 'rewarded_offer.dart';
 
 enum Difficulty { easy, medium, hard }
 
@@ -170,6 +171,217 @@ class GameButton extends StatelessWidget {
   }
 }
 
+/// Azioni del gioco mostrate nella barra del titolo: "Nuova partita" e "Suggerimento".
+/// Le schermate non disegnano più i due pulsanti: mettono tra i figli [GameNewAction] e
+/// [HintButton], che si registrano qui. A fine partita ([ResultBanner]) compare anche il
+/// pulsante "Rigioca" in fondo, se la schermata ha registrato "Nuova partita".
+class GameActions extends ChangeNotifier {
+  VoidCallback? onNew;
+  Future<void> Function()? onHint;
+  bool hintSeen = false; // una volta comparso, il suggerimento resta nella barra (spento)
+  int _over = 0;
+  bool _disposed = false;
+  bool get over => _over > 0;
+
+  void _later(void Function() change) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_disposed) return;
+      change();
+      notifyListeners();
+    });
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
+class _GameActionsScope extends InheritedWidget {
+  final GameActions actions;
+  const _GameActionsScope({required this.actions, required super.child});
+
+  @override
+  bool updateShouldNotify(_GameActionsScope old) => false;
+}
+
+GameActions? _actionsOf(BuildContext context) =>
+    context.getInheritedWidgetOfExactType<_GameActionsScope>()?.actions;
+
+/// Si registra come "Nuova partita" della barra del titolo; non disegna nulla.
+class GameNewAction extends StatefulWidget {
+  final VoidCallback onPressed;
+  const GameNewAction({super.key, required this.onPressed});
+
+  @override
+  State<GameNewAction> createState() => _GameNewActionState();
+}
+
+class _GameNewActionState extends State<GameNewAction> {
+  GameActions? _a;
+  late VoidCallback _cb;
+
+  @override
+  void initState() {
+    super.initState();
+    _cb = () => widget.onPressed();
+    _a = _actionsOf(context);
+    _a?._later(() => _a!.onNew = _cb);
+  }
+
+  @override
+  void didUpdateWidget(GameNewAction old) {
+    super.didUpdateWidget(old);
+    // _cb chiama sempre l'onPressed più recente: niente da riregistrare
+  }
+
+  @override
+  void dispose() {
+    final a = _a, cb = _cb;
+    a?._later(() {
+      if (a.onNew == cb) a.onNew = null;
+    });
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// Si registra come "Suggerimento" della barra del titolo; non disegna nulla.
+class GameHintAction extends StatefulWidget {
+  final Future<void> Function() onPressed;
+  const GameHintAction({super.key, required this.onPressed});
+
+  @override
+  State<GameHintAction> createState() => _GameHintActionState();
+}
+
+class _GameHintActionState extends State<GameHintAction> {
+  GameActions? _a;
+  late Future<void> Function() _cb;
+
+  @override
+  void initState() {
+    super.initState();
+    _cb = () => widget.onPressed();
+    _a = _actionsOf(context);
+    _a?._later(() {
+      _a!.onHint = _cb;
+      _a!.hintSeen = true;
+    });
+  }
+
+  @override
+  void dispose() {
+    final a = _a, cb = _cb;
+    a?._later(() {
+      if (a.onHint == cb) a.onHint = null;
+    });
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// Riquadri "Tu / Telefono" con il punteggio: il giocatore di turno ha il bordo evidenziato.
+class GameScoreboard extends StatelessWidget {
+  final int you, phone;
+  final bool youTurn, phoneTurn;
+  final String? youSub, phoneSub; // es. simbolo (X, O) o colore
+  const GameScoreboard({
+    super.key,
+    required this.you,
+    required this.phone,
+    required this.youTurn,
+    required this.phoneTurn,
+    this.youSub,
+    this.phoneSub,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    Widget tile(String name, String? sub, int score, bool on, IconData icon, Color avatar) {
+      final scheme = Theme.of(context).colorScheme;
+      return Expanded(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: on ? scheme.surface : scheme.primaryContainer,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: on ? scheme.primary : Colors.transparent, width: 2),
+          ),
+          child: Row(children: [
+            CircleAvatar(radius: 13, backgroundColor: avatar, child: Icon(icon, size: 15, color: Colors.white)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
+                if (sub != null) Text(sub, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+              ]),
+            ),
+            Text('$score',
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, fontFeatures: [FontFeature.tabularFigures()])),
+          ]),
+        ),
+      );
+    }
+
+    final scheme = Theme.of(context).colorScheme;
+    return Row(children: [
+      tile(l.gameYou, youSub, you, youTurn, Icons.person_rounded, scheme.primary),
+      const SizedBox(width: 8),
+      tile(l.gamePhone, phoneSub, phone, phoneTurn, Icons.smartphone_rounded, scheme.outline),
+    ]);
+  }
+}
+
+/// Come [GameScoreboard], ma col conto delle partite vinte e perse a questo gioco (profilo).
+class GameRecordScoreboard extends StatelessWidget {
+  final GameKind kind;
+  final bool youTurn, phoneTurn;
+  final String? youSub, phoneSub;
+  const GameRecordScoreboard(
+      {super.key, required this.kind, required this.youTurn, required this.phoneTurn, this.youSub, this.phoneSub});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: GameStats.instance,
+        builder: (_, __) => GameScoreboard(
+          you: Leaderboard.instance.wins(kind),
+          phone: Leaderboard.instance.losses(kind),
+          youTurn: youTurn,
+          phoneTurn: phoneTurn,
+          youSub: youSub,
+          phoneSub: phoneSub,
+        ),
+      );
+}
+
+/// Etichetta piccola (per esempio la difficoltà) al posto del messaggio di stato quando non c'è niente da dire.
+class GameChip extends StatelessWidget {
+  final String text;
+  const GameChip(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: BorderRadius.circular(999)),
+      child: Text(text,
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: scheme.onSecondaryContainer)),
+    );
+  }
+}
+
 enum ResultKind { win, lose, neutral }
 
 /// Risultato di una partita: compare con una piccola animazione
@@ -187,9 +399,20 @@ class ResultBanner extends StatefulWidget {
 }
 
 class _ResultBannerState extends State<ResultBanner> {
+  GameActions? _actions;
+
+  @override
+  void dispose() {
+    final a = _actions;
+    a?._later(() => a._over--);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _actions = _actionsOf(context);
+    _actions?._later(() => _actions!._over++);
     // vinte/perse per il profilo e le classifiche (il gioco lo dice GameSession)
     final session = context.getInheritedWidgetOfExactType<GameSession>();
     if (session != null) {
@@ -394,6 +617,29 @@ class GameScaffold extends StatefulWidget {
 
 class _GameScaffoldState extends State<GameScaffold> {
   DateTime? _lastBack;
+  final _actions = GameActions();
+
+  @override
+  void dispose() {
+    _actions.dispose();
+    super.dispose();
+  }
+
+  /// Icone "Suggerimento" e "Nuova partita" nella barra del titolo.
+  List<Widget> _barActions(AppLocalizations l) => [
+        if (_actions.hintSeen)
+          IconButton(
+            tooltip: l.rewardedHintButton,
+            icon: Icon(RewardedOffer.icon(Icons.lightbulb_outline_rounded)),
+            onPressed: _actions.onHint == null ? null : () => _actions.onHint!(),
+          ),
+        if (_actions.onNew != null)
+          IconButton(
+            tooltip: l.gameNew,
+            icon: const Icon(Icons.refresh_rounded),
+            onPressed: _actions.onNew,
+          ),
+      ];
 
   void _onBack() {
     final now = DateTime.now();
@@ -413,7 +659,10 @@ class _GameScaffoldState extends State<GameScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    final l = AppLocalizations.of(context)!;
+    return _GameActionsScope(
+      actions: _actions,
+      child: PopScope(
       canPop: !widget.guardBack,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _onBack();
@@ -421,6 +670,7 @@ class _GameScaffoldState extends State<GameScaffold> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.title),
+          actions: [ListenableBuilder(listenable: _actions, builder: (_, __) => Row(children: _barActions(l)))],
           // La freccia in alto esce subito: la protezione vale solo per il gesto.
           leading: widget.guardBack ? BackButton(onPressed: () => Navigator.of(context).pop()) : null,
         ),
@@ -435,10 +685,15 @@ class _GameScaffoldState extends State<GameScaffold> {
                       Expanded(
                         child: ScrollConfiguration(
                           behavior: ScrollConfiguration.of(context).copyWith(overscroll: false),
-                          child: ListView(
-                            physics: widget.physics ?? const ClampingScrollPhysics(),
-                            padding: EdgeInsets.fromLTRB(20, 20, 20, widget.bottom == null ? 20 : 8),
-                            children: widget.children,
+                          child: ListenableBuilder(
+                            listenable: _actions,
+                            builder: (_, __) => ListView(
+                              physics: widget.physics ?? const ClampingScrollPhysics(),
+                              // a fine partita il pulsante "Rigioca" galleggia in fondo: spazio per scorrere sotto
+                              padding: EdgeInsets.fromLTRB(
+                                  20, 20, 20, _actions.over && _actions.onNew != null ? 96 : (widget.bottom == null ? 20 : 8)),
+                              children: widget.children,
+                            ),
                           ),
                         ),
                       ),
@@ -451,11 +706,32 @@ class _GameScaffoldState extends State<GameScaffold> {
                   ),
                 ),
               ),
+              ListenableBuilder(
+                listenable: _actions,
+                builder: (_, __) => _actions.over && _actions.onNew != null
+                    ? Positioned(
+                        left: 20,
+                        right: 20,
+                        bottom: 16,
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 480),
+                            child: Material(
+                              elevation: 6,
+                              borderRadius: BorderRadius.circular(16),
+                              child: GameButton(onPressed: _actions.onNew, icon: Icons.refresh_rounded, label: l.gameNew),
+                            ),
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
               if (widget.celebrate) const Positioned.fill(child: IgnorePointer(child: ConfettiOverlay())),
             ],
           ),
         ),
       ),
+    ),
     );
   }
 }

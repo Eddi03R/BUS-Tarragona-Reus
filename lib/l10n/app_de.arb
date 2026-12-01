@@ -539,5 +539,6 @@
   "deleteGameDataDone": "Spieldaten gelöscht",
   "deleteGameDataFailed": "Löschen gerade nicht möglich: Verbindung prüfen.",
   "playStoreTitle": "Hol dir die Android-App",
-  "playStoreSubtitle": "Verfügbar bei Google Play"
+  "playStoreSubtitle": "Verfügbar bei Google Play",
+  "gamePhone": "Handy"
 }
