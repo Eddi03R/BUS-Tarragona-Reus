@@ -540,5 +540,16 @@
   "deleteGameDataFailed": "No s'ha pogut eliminar ara: comprova la connexió.",
   "playStoreTitle": "Descarrega l'app per a Android",
   "playStoreSubtitle": "Disponible a Google Play",
-  "gamePhone": "Telèfon"
+  "gamePhone": "Telèfon",
+  "reminderTip": "Recordatori",
+  "reminderSheetTitle": "Avisa'm abans de la sortida",
+  "reminderCustom": "Un altre…",
+  "reminderCustomTitle": "Quants minuts abans?",
+  "reminderOff": "Desactiva el recordatori",
+  "reminderOn": "Recordatori actiu: {minutes} min abans de les {time}",
+  "reminderTooLate": "Aquest avís ja hauria passat: tria menys antelació.",
+  "reminderDenied": "Notificacions bloquejades: activa-les als ajustos del telèfon.",
+  "reminderError": "No puc configurar el recordatori.",
+  "reminderChannel": "Recordatoris de viatges",
+  "reminderBody": "{minutes, plural, =1{El teu autobús surt d'aquí a 1 minut} other{El teu autobús surt d'aquí a {minutes} minuts}}"
 }

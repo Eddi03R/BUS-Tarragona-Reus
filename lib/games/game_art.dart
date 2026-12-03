@@ -3,6 +3,7 @@ import 'briscola_cards.dart';
 import 'logic/briscola_logic.dart';
 import 'package:flutter/material.dart';
 import 'chess_pieces.dart';
+import 'race_painter.dart';
 
 enum GameKind { busJam, sudoku, maze, battleship, ticTacToe, blocks, g2048, memory, wordle, flow, snake, minesweeper, solitaire, slide, connections, flappy, quiz, checkers, chess, arrows, briscola, race, mastermind, hangman, waterSort }
 
@@ -10,11 +11,28 @@ enum GameKind { busJam, sudoku, maze, battleship, ticTacToe, blocks, g2048, memo
 /// (tessere dell'elenco giochi e copertina della pagina di avvio).
 class GameArt extends StatelessWidget {
   final GameKind kind;
-  const GameArt(this.kind, {super.key});
+  final bool night; // solo Corsa del minibus: copertina di giorno o di notte
+  const GameArt(this.kind, {this.night = false, super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _ArtPainter(kind), child: const SizedBox.expand());
+  Widget build(BuildContext context) {
+    // La corsa usa lo stesso disegno del gioco (strada, bus, auto), non uno schizzo a parte.
+    if (kind == GameKind.race) {
+      return Center(
+        child: AspectRatio(
+          aspectRatio: 1.2,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: CustomPaint(
+              painter: RacePainter(night ? RaceTheme.nightCity : RaceTheme.day, 3, 0,
+                  [RaceCar(4, -1, 0, 0), RaceCar(7, 1, 2, 0)], true),
+            ),
+          ),
+        ),
+      );
+    }
+    return CustomPaint(painter: _ArtPainter(kind), child: const SizedBox.expand());
+  }
 }
 
 class _ArtPainter extends CustomPainter {
@@ -74,7 +92,7 @@ class _ArtPainter extends CustomPainter {
       case GameKind.briscola:
         _briscola(canvas);
       case GameKind.race:
-        _race(canvas);
+        break;
       case GameKind.mastermind:
         _mastermind(canvas);
       case GameKind.hangman:
@@ -583,30 +601,6 @@ class _ArtPainter extends CustomPainter {
     card(-0.42, 'K', '♠', black);
     card(0.0, 'Q', '♦', red);
     card(0.42, 'A', '♥', red);
-  }
-
-  void _race(Canvas c) {
-    // strada in prospettiva con il minibus visto da dietro e due auto
-    c.drawRect(const Rect.fromLTWH(0, 0, 120, 52), _fill(const Color(0xFF8FD3F4)));
-    c.drawRect(const Rect.fromLTWH(0, 52, 120, 68), _fill(const Color(0xFF6FBD60)));
-    c.drawPath(
-        Path()
-          ..moveTo(52, 52)
-          ..lineTo(68, 52)
-          ..lineTo(112, 120)
-          ..lineTo(8, 120)
-          ..close(),
-        _fill(const Color(0xFF6B7280)));
-    for (final y in [60.0, 76.0, 98.0]) {
-      final w = 1.0 + (y - 52) * .06;
-      c.drawRect(Rect.fromLTWH(60 - w / 2, y, w, 8 + (y - 52) * .12), _fill(Colors.white));
-    }
-    _rr(c, 53, 64, 11, 8, 2, const Color(0xFFE5484D));
-    _rr(c, 70, 82, 15, 11, 2.5, const Color(0xFF2F6FED));
-    _rr(c, 42, 96, 28, 20, 5, const Color(0xFF0F7A5F));
-    _rr(c, 45, 99, 22, 8, 2, const Color(0xFFD6EEF7));
-    _rr(c, 44, 110, 6, 3, 1, const Color(0xFFFF3B3B));
-    _rr(c, 62, 110, 6, 3, 1, const Color(0xFFFF3B3B));
   }
 
   void _briscola(Canvas c) {

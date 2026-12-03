@@ -558,5 +558,18 @@
   "deleteGameDataFailed": "Non riesco a eliminare ora: controlla la connessione.",
   "playStoreTitle": "Scarica l'app per Android",
   "playStoreSubtitle": "Disponibile su Google Play",
-  "gamePhone": "Telefono"
+  "gamePhone": "Telefono",
+  "reminderTip": "Promemoria",
+  "reminderSheetTitle": "Avvisami prima della partenza",
+  "reminderCustom": "Altro…",
+  "reminderCustomTitle": "Quanti minuti prima?",
+  "reminderOff": "Disattiva il promemoria",
+  "reminderOn": "Promemoria attivo: {minutes} min prima delle {time}",
+  "@reminderOn": { "placeholders": { "minutes": {"type":"int"}, "time": {"type":"String"} } },
+  "reminderTooLate": "Questo avviso sarebbe già passato: scegli un anticipo minore.",
+  "reminderDenied": "Notifiche non consentite: attivale dalle impostazioni del telefono.",
+  "reminderError": "Non riesco a impostare il promemoria.",
+  "reminderChannel": "Promemoria corse",
+  "reminderBody": "{minutes, plural, =1{Il tuo bus parte tra 1 minuto} other{Il tuo bus parte tra {minutes} minuti}}",
+  "@reminderBody": { "placeholders": { "minutes": {"type":"int"} } }
 }

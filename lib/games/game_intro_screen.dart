@@ -176,7 +176,7 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
                       color: gameStyle(widget.kind).bg,
                       borderRadius: BorderRadius.circular(22),
                     ),
-                    child: SizedBox(height: 170, child: GameArt(widget.kind)),
+                    child: SizedBox(height: 170, child: GameArt(widget.kind, night: _night)),
                   ),
                   const SizedBox(height: 20),
                   Text(_title(l),

@@ -540,5 +540,16 @@
   "deleteGameDataFailed": "Couldn't delete now: check your connection.",
   "playStoreTitle": "Get the Android app",
   "playStoreSubtitle": "Available on Google Play",
-  "gamePhone": "Phone"
+  "gamePhone": "Phone",
+  "reminderTip": "Reminder",
+  "reminderSheetTitle": "Remind me before departure",
+  "reminderCustom": "Other…",
+  "reminderCustomTitle": "How many minutes before?",
+  "reminderOff": "Turn off reminder",
+  "reminderOn": "Reminder on: {minutes} min before {time}",
+  "reminderTooLate": "That alert would already be in the past: choose a shorter lead time.",
+  "reminderDenied": "Notifications are blocked: enable them in your phone settings.",
+  "reminderError": "I can't set the reminder.",
+  "reminderChannel": "Trip reminders",
+  "reminderBody": "{minutes, plural, =1{Your bus leaves in 1 minute} other{Your bus leaves in {minutes} minutes}}"
 }

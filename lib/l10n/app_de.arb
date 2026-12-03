@@ -540,5 +540,16 @@
   "deleteGameDataFailed": "Löschen gerade nicht möglich: Verbindung prüfen.",
   "playStoreTitle": "Hol dir die Android-App",
   "playStoreSubtitle": "Verfügbar bei Google Play",
-  "gamePhone": "Handy"
+  "gamePhone": "Handy",
+  "reminderTip": "Erinnerung",
+  "reminderSheetTitle": "Vor der Abfahrt erinnern",
+  "reminderCustom": "Andere…",
+  "reminderCustomTitle": "Wie viele Minuten vorher?",
+  "reminderOff": "Erinnerung ausschalten",
+  "reminderOn": "Erinnerung aktiv: {minutes} Min. vor {time}",
+  "reminderTooLate": "Diese Erinnerung läge schon in der Vergangenheit: wähle eine kürzere Vorlaufzeit.",
+  "reminderDenied": "Benachrichtigungen blockiert: aktiviere sie in den Handy-Einstellungen.",
+  "reminderError": "Die Erinnerung konnte nicht gesetzt werden.",
+  "reminderChannel": "Fahrt-Erinnerungen",
+  "reminderBody": "{minutes, plural, =1{Dein Bus fährt in 1 Minute ab} other{Dein Bus fährt in {minutes} Minuten ab}}"
 }

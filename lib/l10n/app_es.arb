@@ -540,5 +540,16 @@
   "deleteGameDataFailed": "No se pudo eliminar ahora: revisa la conexión.",
   "playStoreTitle": "Descarga la app para Android",
   "playStoreSubtitle": "Disponible en Google Play",
-  "gamePhone": "Teléfono"
+  "gamePhone": "Teléfono",
+  "reminderTip": "Recordatorio",
+  "reminderSheetTitle": "Avísame antes de la salida",
+  "reminderCustom": "Otro…",
+  "reminderCustomTitle": "¿Cuántos minutos antes?",
+  "reminderOff": "Desactivar el recordatorio",
+  "reminderOn": "Recordatorio activo: {minutes} min antes de las {time}",
+  "reminderTooLate": "Ese aviso ya habría pasado: elige menos antelación.",
+  "reminderDenied": "Notificaciones bloqueadas: actívalas en los ajustes del teléfono.",
+  "reminderError": "No puedo configurar el recordatorio.",
+  "reminderChannel": "Recordatorios de viajes",
+  "reminderBody": "{minutes, plural, =1{Tu autobús sale en 1 minuto} other{Tu autobús sale en {minutes} minutos}}"
 }
