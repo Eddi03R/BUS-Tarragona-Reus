@@ -551,5 +551,19 @@
   "reminderDenied": "Benachrichtigungen blockiert: aktiviere sie in den Handy-Einstellungen.",
   "reminderError": "Die Erinnerung konnte nicht gesetzt werden.",
   "reminderChannel": "Fahrt-Erinnerungen",
-  "reminderBody": "{minutes, plural, =1{Dein Bus fährt in 1 Minute ab} other{Dein Bus fährt in {minutes} Minuten ab}}"
+  "reminderBody": "{minutes, plural, =1{Dein Bus fährt in 1 Minute ab} other{Dein Bus fährt in {minutes} Minuten ab}}",
+  "gameArchery": "Bogenschießen",
+  "gameArcheryHow": "Tritt vor dem Amphitheater von Tarragona gegen das Handy an: 5 Passen mit je 3 Pfeilen. Halten und ziehen zum Zielen: die Punkte zeigen, wo der Pfeil landet, aber das Visier schwankt mit dem Atem und der Wind treibt den Pfeil ab. Finger loslassen zum Schießen. Je näher an der Mitte, desto mehr Punkte (1 bis 10). Schwerer heißt mehr Wind und Schwanken.",
+  "archeryHint": "Ziehen zum Zielen, loslassen zum Schießen",
+  "archeryVolley": "Passe {n} von {total}",
+  "archeryWind": "Wind {value} m/s",
+  "gameDarts": "Darts",
+  "gameDartsHow": "301 gegen das Handy, 3 Pfeile pro Runde. Einmal tippen stoppt den waagrechten Regler, noch einmal den senkrechten: der Pfeil fliegt. Jeder Treffer zieht Punkte ab; wer genau 0 erreicht, gewinnt. Unter null zählt die Runde nicht. Schwerer heißt schnellere Regler.",
+  "dartsTapH": "Tippe, um den ↔-Regler zu stoppen",
+  "dartsTapV": "Jetzt den ↕-Regler",
+  "dartsDart": "Pfeil {n} von 3",
+  "dartsBust": "Überworfen!",
+  "dartsOut": "Daneben",
+  "dartsAdvice": "Zum Checkout: {targets}",
+  "dartsAim": "Ziel: {target}"
 }

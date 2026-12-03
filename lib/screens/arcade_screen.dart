@@ -43,6 +43,8 @@ class ArcadeScreen extends StatelessWidget {
       (GameKind.mastermind, l.gameMastermind),
       (GameKind.hangman, l.gameHangman),
       (GameKind.waterSort, l.gameWaterSort),
+      (GameKind.archery, l.gameArchery),
+      (GameKind.darts, l.gameDarts),
     ];
     return ListenableBuilder(
       listenable: GameStats.instance,

@@ -7,7 +7,7 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function signedIn() { return request.auth != null; }
     // giochi validi (GameKind in lib/games/game_art.dart): le mappe per gioco usano solo questi nomi
-    function games() { return ['busJam', 'sudoku', 'maze', 'battleship', 'ticTacToe', 'blocks', 'g2048', 'memory', 'wordle', 'flow', 'snake', 'minesweeper', 'solitaire', 'slide', 'connections', 'flappy', 'quiz', 'checkers', 'chess', 'arrows', 'briscola', 'race', 'mastermind', 'hangman', 'waterSort']; }
+    function games() { return ['busJam', 'sudoku', 'maze', 'battleship', 'ticTacToe', 'blocks', 'g2048', 'memory', 'wordle', 'flow', 'snake', 'minesweeper', 'solitaire', 'slide', 'connections', 'flappy', 'quiz', 'checkers', 'chess', 'arrows', 'briscola', 'race', 'mastermind', 'hangman', 'waterSort', 'archery', 'darts']; }
     function perGame(m) { return m is map && m.keys().hasOnly(games()); }
     // settimana corrente (lunedì-domenica UTC dal 2024-01-01, come Leaderboard.weekOf)
     function curWeek() { return math.floor((request.time.toMillis() - 1704067200000) / 604800000); }

@@ -4,8 +4,10 @@ import 'logic/briscola_logic.dart';
 import 'package:flutter/material.dart';
 import 'chess_pieces.dart';
 import 'race_painter.dart';
+import 'archery_painter.dart';
+import 'darts_painter.dart';
 
-enum GameKind { busJam, sudoku, maze, battleship, ticTacToe, blocks, g2048, memory, wordle, flow, snake, minesweeper, solitaire, slide, connections, flappy, quiz, checkers, chess, arrows, briscola, race, mastermind, hangman, waterSort }
+enum GameKind { busJam, sudoku, maze, battleship, ticTacToe, blocks, g2048, memory, wordle, flow, snake, minesweeper, solitaire, slide, connections, flappy, quiz, checkers, chess, arrows, briscola, race, mastermind, hangman, waterSort, archery, darts }
 
 /// Illustrazione di un gioco, disegnata a mano: sta sopra lo sfondo del tema
 /// (tessere dell'elenco giochi e copertina della pagina di avvio).
@@ -99,6 +101,10 @@ class _ArtPainter extends CustomPainter {
         _hangman(canvas);
       case GameKind.waterSort:
         _waterSort(canvas);
+      case GameKind.archery:
+        _archery(canvas);
+      case GameKind.darts:
+        _darts(canvas);
     }
     canvas.restore();
   }
@@ -601,6 +607,39 @@ class _ArtPainter extends CustomPainter {
     card(-0.42, 'K', '♠', black);
     card(0.0, 'Q', '♦', red);
     card(0.42, 'A', '♥', red);
+  }
+
+  void _archery(Canvas c) {
+    // prato e montagne, bersaglio su cassetta di legno con una freccia piantata
+    c.drawPath(
+        Path()
+          ..moveTo(0, 80)
+          ..lineTo(30, 46)
+          ..lineTo(58, 80)
+          ..moveTo(48, 80)
+          ..lineTo(86, 36)
+          ..lineTo(124, 80),
+        _fill(const Color(0xFF94DFE6)));
+    c.drawRect(const Rect.fromLTWH(-4, 78, 128, 46), _fill(const Color(0xFF74C93F)));
+    _rr(c, 38, 46, 44, 40, 3, const Color(0xFFB35F3C), border: const Color(0xFF3A2418));
+    paintArcheryFace(c, const Offset(60, 66), 18);
+    c.drawLine(const Offset(62, 65), const Offset(94, 40), _stroke(const Color(0xFF3A2418), 2.4));
+    c.drawPath(
+        Path()
+          ..moveTo(94, 40)
+          ..lineTo(102, 38)
+          ..lineTo(99, 45)
+          ..close()
+          ..moveTo(90, 42)
+          ..lineTo(96, 34)
+          ..lineTo(98, 38)
+          ..close(),
+        _fill(const Color(0xFFFF5A4E)));
+  }
+
+  void _darts(Canvas c) {
+    paintDartboard(c, const Offset(60, 60), 42, numbers: false);
+    paintDart(c, const Offset(74, 74), 30, const Color(0xFFFF5F57), angle: -.6);
   }
 
   void _briscola(Canvas c) {

@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:reus_tarragona_bus/games/archery_screen.dart';
 import 'package:reus_tarragona_bus/games/battleship_screen.dart';
+import 'package:reus_tarragona_bus/games/darts_screen.dart';
 import 'package:reus_tarragona_bus/games/briscola_screen.dart';
 import 'package:reus_tarragona_bus/games/game2048_screen.dart';
 import 'package:reus_tarragona_bus/games/checkers_screen.dart';
@@ -46,6 +48,8 @@ void main() {
   });
   final screens = <String, Widget Function()>{
     'tris': () => const TicTacToeScreen(),
+    'tiro con l\'arco': () => const ArcheryScreen(),
+    'freccette': () => const DartsScreen(),
     'dama': () => const CheckersScreen(),
     'briscola': () => const BriscolaScreen(),
     'connessioni': () => const ConnectionsScreen(),
