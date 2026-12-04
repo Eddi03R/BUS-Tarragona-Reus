@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import '../data/schedule_repository.dart';
 import '../models/journey_result.dart';
+import '../services/reminder_service.dart';
+import 'reminder_button.dart';
 import 'thick_arrow.dart';
 
 /// Corsa a forma di biglietto: orari e fermate in alto, taglio tratteggiato con
@@ -16,6 +18,10 @@ class TripCard extends StatelessWidget {
   final String destinationName;
   final String? calendarId;
 
+  /// Giorno della ricerca e fermate: servono al promemoria (assenti = niente campanella).
+  final DateTime? date;
+  final String? originId, destinationId;
+
   const TripCard({
     super.key,
     required this.result,
@@ -24,6 +30,9 @@ class TripCard extends StatelessWidget {
     this.highlighted = false,
     this.isLast = false,
     this.calendarId,
+    this.date,
+    this.originId,
+    this.destinationId,
   });
 
   String _fmt(TimeOfDay t) =>
@@ -83,6 +92,15 @@ class TripCard extends StatelessWidget {
                 style: TextStyle(fontSize: nameSize, color: fgSoft)),
           ],
         );
+
+    // Ora di partenza reale (dopo mezzanotte il servizio notturno è del giorno dopo); solo se ancora futura.
+    DateTime? reminderTime;
+    if (date != null && originId != null && destinationId != null && ReminderService.supported) {
+      final t = result.departureTime;
+      final d = DateTime(date!.year, date!.month, date!.day, t.hour, t.minute)
+          .add(Duration(days: _isNextDay(t) ? 1 : 0));
+      if (d.isAfter(DateTime.now())) reminderTime = d;
+    }
 
     final pad = big ? 16.0 : 12.0;
     return Container(
@@ -153,6 +171,14 @@ class TripCard extends StatelessWidget {
                     if (operator != null)
                       OperatorBadge(operator: operator, highlighted: big),
                     const Spacer(),
+                    if (reminderTime != null)
+                      ReminderButton(
+                        departure: reminderTime,
+                        originId: originId!,
+                        destinationId: destinationId!,
+                        color: big ? scheme.onPrimary : scheme.primary,
+                      ),
+                    const SizedBox(width: 6),
                     Icon(Icons.directions_bus_filled_rounded,
                         color: big ? scheme.onPrimary : scheme.primary,
                         size: big ? 18 : 16),

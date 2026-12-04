@@ -9,6 +9,8 @@ import 'mastermind_screen.dart';
 import 'watersort_screen.dart';
 import 'briscola_screen.dart';
 import 'race_screen.dart';
+import 'archery_screen.dart';
+import 'darts_screen.dart';
 import 'battleship_screen.dart';
 import 'connections_screen.dart';
 import 'flappy_screen.dart';
@@ -58,6 +60,8 @@ String gameTitle(AppLocalizations l, GameKind kind) => switch (kind) {
     GameKind.mastermind => l.gameMastermind,
     GameKind.hangman => l.gameHangman,
     GameKind.waterSort => l.gameWaterSort,
+    GameKind.archery => l.gameArchery,
+    GameKind.darts => l.gameDarts,
     };
 
 /// Pagina prima della partita: spiegazione breve del gioco e scelta della
@@ -114,6 +118,8 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
         GameKind.mastermind => l.gameMastermindHow,
         GameKind.hangman => l.gameHangmanHow,
         GameKind.waterSort => l.gameWaterSortHow,
+        GameKind.archery => l.gameArcheryHow,
+        GameKind.darts => l.gameDartsHow,
       };
 
   Widget _game() => switch (widget.kind) {
@@ -142,6 +148,8 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
         GameKind.mastermind => MastermindScreen(difficulty: _difficulty),
         GameKind.hangman => HangmanScreen(difficulty: _difficulty),
         GameKind.waterSort => WaterSortScreen(difficulty: _difficulty),
+        GameKind.archery => ArcheryScreen(difficulty: _difficulty),
+        GameKind.darts => DartsScreen(difficulty: _difficulty),
       };
 
   Color get _levelColor => switch (_difficulty) {
@@ -176,7 +184,7 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
                       color: gameStyle(widget.kind).bg,
                       borderRadius: BorderRadius.circular(22),
                     ),
-                    child: SizedBox(height: 170, child: GameArt(widget.kind)),
+                    child: SizedBox(height: 170, child: GameArt(widget.kind, night: _night)),
                   ),
                   const SizedBox(height: 20),
                   Text(_title(l),

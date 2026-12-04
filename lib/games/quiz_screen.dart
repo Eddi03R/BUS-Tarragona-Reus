@@ -112,7 +112,7 @@ class _QuizScreenState extends State<QuizScreen> {
           const SizedBox(height: 10),
           Center(child: Text(best == null ? l.gameNoRecord : l.gameBestScore(best))),
           const SizedBox(height: 24),
-          GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+          GameNewAction(onPressed: _newGame),
         ],
       );
     }

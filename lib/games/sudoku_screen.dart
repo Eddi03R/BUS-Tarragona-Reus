@@ -217,7 +217,7 @@ class _SudokuScreenState extends State<SudokuScreen> {
               await _checkWin();
             },
           ),
-        GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

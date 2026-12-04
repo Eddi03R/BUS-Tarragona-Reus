@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'game_common.dart';
+import 'game_art.dart';
 import 'rewarded_offer.dart';
 import 'logic/checkers_logic.dart';
 import '../services/game_sound.dart';
@@ -139,8 +140,6 @@ class _CheckersScreenState extends State<CheckersScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    final wins = GameStats.instance.value(_winsKey);
     final mustCapture = _humanTurn && _s.legalMoves().any((m) => m.isCapture);
 
     Widget status;
@@ -150,13 +149,11 @@ class _CheckersScreenState extends State<CheckersScreen> {
         text: _humanWon == null ? l.gameDraw : (_humanWon! ? l.gameYouWin : l.gameYouLose),
         kind: _humanWon == null ? ResultKind.neutral : (_humanWon! ? ResultKind.win : ResultKind.lose),
       );
-    } else if (_thinking) {
-      status = Text(l.gameThinking, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700));
     } else if (mustCapture) {
       status = Text(l.gameMustCapture,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.orange.shade800));
     } else {
-      status = Text(l.gameYourTurn, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700));
+      status = GameChip(difficultyLabel(l, widget.difficulty));
     }
 
     final movable = <int>{
@@ -167,15 +164,7 @@ class _CheckersScreenState extends State<CheckersScreen> {
       celebrate: _over && _humanWon == true,
       guardBack: true,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(difficultyLabel(l, widget.difficulty),
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-            Text(l.gameWins(wins), style: TextStyle(color: scheme.onSurfaceVariant)),
-          ],
-        ),
-        const SizedBox(height: 8),
+        GameRecordScoreboard(kind: GameKind.checkers, youTurn: !_over && !_thinking, phoneTurn: !_over && _thinking),
         StatusSlot(child: status),
         LayoutBuilder(builder: (context, box) {
           final side = box.maxWidth;
@@ -207,8 +196,8 @@ class _CheckersScreenState extends State<CheckersScreen> {
           HintButton(
               game: 'checkers',
               onGranted: () => setState(() => _hint = CheckersAi.bestMove(_s, 2, _rand))),
+        GameNewAction(onPressed: _newGame),
       ],
-      bottom: GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
     );
   }
 }

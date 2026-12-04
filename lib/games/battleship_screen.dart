@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'game_common.dart';
+import 'game_art.dart';
 import 'rewarded_offer.dart';
 import 'logic/battleship_logic.dart';
 import '../services/game_sound.dart';
@@ -332,6 +333,7 @@ class _BattleshipScreenState extends State<BattleshipScreen> with TickerProvider
       title: l.gameBattleship,
       celebrate: _won == true,
       children: [
+        GameRecordScoreboard(kind: GameKind.battleship, youTurn: !over && !_enemyTurn, phoneTurn: !over && _enemyTurn),
         StatusSlot(child: status),
         SizedBox(
           height: 32,
@@ -380,11 +382,7 @@ class _BattleshipScreenState extends State<BattleshipScreen> with TickerProvider
               if (cells.isNotEmpty) _hint = cells[_rand.nextInt(cells.length)];
             }),
           ),
-        GameButton(
-          onPressed: () => setState(_reset),
-          icon: Icons.refresh_rounded,
-          label: l.gameNew,
-        ),
+        GameNewAction(onPressed: () => setState(_reset)),
       ],
     );
   }

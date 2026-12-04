@@ -165,7 +165,7 @@ class _SlideScreenState extends State<SlideScreen> {
         ),
         const SizedBox(height: 16),
         if (!_won) HintButton(game: 'slide', onGranted: _hint),
-        GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

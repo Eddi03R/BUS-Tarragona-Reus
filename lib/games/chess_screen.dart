@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import 'chess_pieces.dart';
 import 'game_common.dart';
+import 'game_art.dart';
 import 'rewarded_offer.dart';
 import 'logic/chess_logic.dart';
 import '../services/game_sound.dart';
@@ -141,7 +142,6 @@ class _ChessScreenState extends State<ChessScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
-    final wins = GameStats.instance.value(_winsKey);
     final check = _outcome == null && _s.inCheck();
 
     Widget status;
@@ -158,13 +158,11 @@ class _ChessScreenState extends State<ChessScreen> {
             ? (_won ? ResultKind.win : ResultKind.lose)
             : ResultKind.neutral,
       );
+    } else if (check && !_thinking) {
+      status = Text(l.gameCheck,
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: scheme.error));
     } else {
-      final text = _thinking ? l.gameThinking : (check ? l.gameCheck : l.gameYourTurn);
-      status = Text(text,
-          style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: check && !_thinking ? scheme.error : scheme.onSurface));
+      status = GameChip(difficultyLabel(l, widget.difficulty));
     }
 
     return GameScaffold(
@@ -172,15 +170,7 @@ class _ChessScreenState extends State<ChessScreen> {
       celebrate: _won,
       guardBack: true,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(difficultyLabel(l, widget.difficulty),
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-            Text(l.gameWins(wins), style: TextStyle(color: scheme.onSurfaceVariant)),
-          ],
-        ),
-        const SizedBox(height: 8),
+        GameRecordScoreboard(kind: GameKind.chess, youTurn: _outcome == null && !_thinking, phoneTurn: _outcome == null && _thinking),
         StatusSlot(child: status),
         LayoutBuilder(builder: (context, box) {
           final side = box.maxWidth;
@@ -208,8 +198,8 @@ class _ChessScreenState extends State<ChessScreen> {
               if (mounted && res != null) setState(() => _hint = [res[0], res[1]]);
             },
           ),
+        GameNewAction(onPressed: _newGame),
       ],
-      bottom: GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
     );
   }
 }

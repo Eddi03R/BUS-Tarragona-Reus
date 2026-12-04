@@ -211,7 +211,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
               freeIcon: Icons.skip_next_rounded, label: l.rewardedSkipButton, onPressed: _skip),
           const SizedBox(height: 10),
         ],
-        GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

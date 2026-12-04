@@ -287,7 +287,7 @@ class _SolitaireScreenState extends State<SolitaireScreen> {
                 freeIcon: Icons.undo_rounded, label: l.rewardedUndoButton, onPressed: _undo),
             const SizedBox(height: 10),
           ],
-          GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+          GameNewAction(onPressed: _newGame),
         ],
       ),
     );

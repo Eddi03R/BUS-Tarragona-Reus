@@ -263,7 +263,7 @@ class WaterSortScreenState extends State<WaterSortScreen> with SingleTickerProvi
           GameButton(primary: false, onPressed: _restart, icon: Icons.replay_rounded, label: l.wsRestart),
           const SizedBox(height: 10),
         ],
-        GameButton(primary: _won, onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

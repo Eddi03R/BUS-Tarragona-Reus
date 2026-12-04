@@ -905,12 +905,12 @@ class AboutScreen extends StatelessWidget {
             subtitle: Text('${l.contactText}\nlumestudio.app@gmail.com'),
             isThreeLine: true,
             trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+            // Oggetto fisso e riconoscibile: serve a ritrovare le segnalazioni nella casella.
+            // Si codifica a mano: queryParameters scrive gli spazi come "+", che le app di posta mostrano.
             onTap: () => launchUrl(
-              Uri(
-                scheme: 'mailto',
-                path: 'lumestudio.app@gmail.com',
-                queryParameters: {'subject': 'ErasBus Tarragona'},
-              ),
+              Uri.parse('mailto:lumestudio.app@gmail.com'
+                  '?subject=${Uri.encodeComponent('[ErasBus-App] Segnalazione')}'
+                  '&body=${Uri.encodeComponent('\n\n---\n$kAppVersion · ${kIsWeb ? 'Sito' : defaultTargetPlatform.name}')}'),
               mode: LaunchMode.externalApplication,
             ),
           ),

@@ -299,8 +299,8 @@ class _ConnectionsScreenState extends State<ConnectionsScreen> {
             icon: Icons.shuffle_rounded,
             label: l.connShuffle,
           ),
-        ] else
-          GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        ],
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

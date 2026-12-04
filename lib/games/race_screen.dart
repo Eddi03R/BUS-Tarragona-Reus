@@ -233,7 +233,7 @@ class _RaceScreenState extends State<RaceScreen> with SingleTickerProviderStateM
           ),
           const SizedBox(height: 16),
           if (_over) HintButton(game: 'race', onGranted: _revive),
-          GameButton(onPressed: _reset, icon: Icons.refresh_rounded, label: l.gameNew),
+          GameNewAction(onPressed: _reset),
         ],
       ),
     );

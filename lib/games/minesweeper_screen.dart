@@ -180,7 +180,7 @@ class _MinesweeperScreenState extends State<MinesweeperScreen> {
               _tap(safe[_rand.nextInt(safe.length)]);
             },
           ),
-        GameButton(onPressed: _newGame, icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: _newGame),
       ],
     );
   }

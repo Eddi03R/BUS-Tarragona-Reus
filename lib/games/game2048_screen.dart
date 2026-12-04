@@ -258,7 +258,7 @@ class _Game2048ScreenState extends State<Game2048Screen> {
               _persist();
             },
           ),
-        GameButton(onPressed: () => _newGame(), icon: Icons.refresh_rounded, label: l.gameNew),
+        GameNewAction(onPressed: () => _newGame()),
       ],
     );
   }
