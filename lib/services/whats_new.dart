@@ -77,6 +77,28 @@ class WhatsNew {
         'Fahrt-Erinnerungen: Tippe auf die Glocke bei einer Fahrt und erhalte die Meldung "Dein Bus fährt in x Minuten ab" (nur App).',
       ],
     },
+    '1.0.3': {
+      'it': [
+        'Due giochi nuovi: Tiro con l\'arco e Freccette.',
+        'Promemoria delle corse: tocca la campanella su una corsa e ricevi la notifica "Il tuo bus parte tra x minuti" (solo app).',
+      ],
+      'en': [
+        'Two new games: Archery and Darts.',
+        'Trip reminders: tap the bell on a trip and get a "Your bus leaves in x minutes" notification (app only).',
+      ],
+      'es': [
+        'Dos juegos nuevos: Tiro con arco y Dardos.',
+        'Recordatorios de viajes: toca la campana en un viaje y recibe el aviso "Tu autobús sale en x minutos" (solo app).',
+      ],
+      'ca': [
+        'Dos jocs nous: Tir amb arc i Dards.',
+        'Recordatoris de viatges: toca la campana en un viatge i rep l\'avís "El teu autobús surt d\'aquí a x minuts" (només app).',
+      ],
+      'de': [
+        'Zwei neue Spiele: Bogenschießen und Darts.',
+        'Fahrt-Erinnerungen: Tippe auf die Glocke bei einer Fahrt und erhalte die Meldung "Dein Bus fährt in x Minuten ab" (nur App).',
+      ],
+    },
   };
 
   /// Cosa si ricorda come "già visto": versione + edizione ("1.0.2-2").
