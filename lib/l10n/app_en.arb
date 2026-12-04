@@ -553,8 +553,8 @@
   "reminderChannel": "Trip reminders",
   "reminderBody": "{minutes, plural, =1{Your bus leaves in 1 minute} other{Your bus leaves in {minutes} minutes}}",
   "gameArchery": "Archery",
-  "gameArcheryHow": "Take on the phone in front of Tarragona's amphitheatre: 5 ends of 3 arrows each. Hold and drag to aim: the dots show where the arrow lands, but the sight sways with your breath and the wind pushes the arrow. Lift your finger to shoot. The closer to the centre, the more points (1 to 10). Harder levels mean more wind and sway.",
-  "archeryHint": "Drag to aim, release to shoot",
+  "gameArcheryHow": "Take on the phone in front of Tarragona's amphitheatre: 5 ends of 3 arrows each. Hold to draw the bow (the more you draw, the straighter and farther the arrow flies) and drag to move the sight: it sways with your breath and the wind pushes the arrow. Lift your finger to shoot. The closer to the centre, the more points (1 to 10). Harder levels mean more wind and sway.",
+  "archeryHint": "Hold to draw, drag to aim, release to shoot",
   "archeryVolley": "End {n} of {total}",
   "archeryWind": "Wind {value} m/s",
   "gameDarts": "Darts",
@@ -565,5 +565,9 @@
   "dartsBust": "Bust!",
   "dartsOut": "Miss",
   "dartsAdvice": "To finish: {targets}",
-  "dartsAim": "Aim: {target}"
+  "dartsAim": "Aim: {target}",
+  "archeryCenter": "BULLSEYE",
+  "dartsDoubleN": "DOUBLE {n}",
+  "dartsTripleN": "TRIPLE {n}",
+  "dartsBullseye": "BULL"
 }

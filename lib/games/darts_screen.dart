@@ -5,6 +5,7 @@ import 'package:reus_tarragona_bus/l10n/app_localizations.dart';
 import '../services/game_sound.dart';
 import 'darts_painter.dart';
 import 'game_common.dart';
+import 'score_pop.dart';
 import 'logic/darts_logic.dart';
 import 'rewarded_offer.dart';
 
@@ -29,6 +30,11 @@ class _DartsScreenState extends State<DartsScreen> with SingleTickerProviderStat
   String? _last; // ultimo colpo (es. "T20", "Fuori", "Sballato!")
   bool _hint = false; // aiuto attivo per il turno in corso
   int _gen = 0;
+  DartTarget? _flash; // settore colpito (lampeggia)
+  double _hitAt = -9; // istante dell'ultimo impatto
+  int? _popId;
+  String _popText = '', _popSub = '';
+  int _popCount = 0;
 
   @override
   void initState() {
@@ -53,6 +59,8 @@ class _DartsScreenState extends State<DartsScreen> with SingleTickerProviderStat
       _flying = null;
       _last = null;
       _hint = false;
+      _flash = null;
+      _popId = null;
     });
   }
 
@@ -93,16 +101,25 @@ class _DartsScreenState extends State<DartsScreen> with SingleTickerProviderStat
   Future<bool> _throw(Offset p) async {
     final l = AppLocalizations.of(context)!;
     final who = _g.turn;
-    for (var i = 1; i <= 10; i++) {
+    for (var i = 1; i <= 14; i++) {
       if (!await _wait(28)) return false;
-      setState(() => _flying = (p, i / 10, who));
+      setState(() => _flying = (p, i / 14, who));
     }
     final t = _g.throwAt(p);
+    final big = !_g.busted && t != null && (t.mult > 1 || t.value == 25);
+    final pts = t == null ? 0 : t.value * t.mult;
     HapticFeedback.lightImpact();
     GameSound.instance.play(_g.busted ? Sfx.wrong : (t == null ? Sfx.thud : Sfx.place));
     setState(() {
       _flying = null;
       _stuck.add((p, who));
+      _hitAt = _t;
+      _flash = t;
+      if (big) {
+        _popId = ++_popCount;
+        _popText = '$pts';
+        _popSub = t.value == 25 ? (t.mult == 2 ? l.dartsBullseye : 'BULL 25') : (t.mult == 3 ? l.dartsTripleN(t.value) : l.dartsDoubleN(t.value));
+      }
       _last = _g.busted ? l.dartsBust : (t == null ? l.dartsOut : t.label);
     });
     return true;
@@ -130,6 +147,8 @@ class _DartsScreenState extends State<DartsScreen> with SingleTickerProviderStat
       _stuck.clear();
       _hint = false;
       _last = null;
+      _flash = null;
+      _popId = null;
       _phase = _g.turn == 0 ? 0 : 2;
       _t0 = _t;
     });
@@ -186,7 +205,8 @@ class _DartsScreenState extends State<DartsScreen> with SingleTickerProviderStat
           aspectRatio: DartsPainter.vw / DartsPainter.vh,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: GestureDetector(
+            child: Stack(fit: StackFit.expand, children: [
+              GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTapDown: (_) => _tap(),
               child: CustomPaint(
@@ -196,11 +216,18 @@ class _DartsScreenState extends State<DartsScreen> with SingleTickerProviderStat
                   stuck: _stuck,
                   flying: _flying,
                   highlight: advice?.first,
+                  flash: (_t - _hitAt) < .6 && ((_t - _hitAt) * 8).floor().isEven ? _flash : null,
+                  shake: (1 - (_t - _hitAt) / .5).clamp(0.0, 1.0),
                   showHand: _g.turn == 0 && !_g.isOver,
                 ),
                 child: const SizedBox.expand(),
               ),
             ),
+              Align(
+                alignment: const Alignment(0, -.35),
+                child: BigScorePop(id: _popId, text: _popText, sub: _popSub, color: const Color(0xFFFFD23F)),
+              ),
+            ]),
           ),
         ),
         const SizedBox(height: 12),

@@ -553,8 +553,8 @@
   "reminderChannel": "Recordatorios de viajes",
   "reminderBody": "{minutes, plural, =1{Tu autobús sale en 1 minuto} other{Tu autobús sale en {minutes} minutos}}",
   "gameArchery": "Tiro con arco",
-  "gameArcheryHow": "Reta al teléfono delante del anfiteatro de Tarragona: 5 tandas de 3 flechas cada uno. Mantén pulsado y arrastra para apuntar: los puntos muestran dónde llega la flecha, pero la mira oscila con la respiración y el viento la desvía. Suelta el dedo para tirar. Cuanto más cerca del centro, más puntos (de 1 a 10). Cuanto más difícil, más viento y oscilación.",
-  "archeryHint": "Arrastra para apuntar, suelta para tirar",
+  "gameArcheryHow": "Reta al teléfono delante del anfiteatro de Tarragona: 5 tandas de 3 flechas cada uno. Mantén pulsado para tensar el arco (cuanto más lo tensas, más recta y lejos va la flecha) y arrastra para mover la mira: oscila con la respiración y el viento desvía la flecha. Suelta el dedo para tirar. Cuanto más cerca del centro, más puntos (de 1 a 10). Cuanto más difícil, más viento y oscilación.",
+  "archeryHint": "Mantén para tensar, arrastra para apuntar, suelta para tirar",
   "archeryVolley": "Tanda {n} de {total}",
   "archeryWind": "Viento {value} m/s",
   "gameDarts": "Dardos",
@@ -565,5 +565,9 @@
   "dartsBust": "¡Te pasaste!",
   "dartsOut": "Fuera",
   "dartsAdvice": "Para cerrar: {targets}",
-  "dartsAim": "Apunta: {target}"
+  "dartsAim": "Apunta: {target}",
+  "archeryCenter": "CENTRO",
+  "dartsDoubleN": "DOBLE {n}",
+  "dartsTripleN": "TRIPLE {n}",
+  "dartsBullseye": "DIANA"
 }

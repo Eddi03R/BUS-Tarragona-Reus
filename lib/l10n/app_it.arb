@@ -573,8 +573,8 @@
   "reminderBody": "{minutes, plural, =1{Il tuo bus parte tra 1 minuto} other{Il tuo bus parte tra {minutes} minuti}}",
   "@reminderBody": { "placeholders": { "minutes": {"type":"int"} } },
   "gameArchery": "Tiro con l'arco",
-  "gameArcheryHow": "Sfida il telefono davanti all'anfiteatro di Tarragona: 5 volée da 3 frecce a testa. Tieni premuto e trascina per mirare: i puntini mostrano dove arriva la freccia, ma il mirino oscilla col fiato e il vento la sposta. Lascia il dito per tirare. Più ti avvicini al centro, più punti (da 1 a 10). Più è difficile, più vento e oscillazione.",
-  "archeryHint": "Trascina per mirare, lascia per tirare",
+  "gameArcheryHow": "Sfida il telefono davanti all'anfiteatro di Tarragona: 5 volée da 3 frecce a testa. Tieni premuto per tendere l'arco (più lo tendi, più la freccia va dritta e lontana) e trascina per muovere il mirino: oscilla col fiato e il vento sposta la freccia. Lascia il dito per tirare. Più ti avvicini al centro, più punti (da 1 a 10). Più è difficile, più vento e oscillazione.",
+  "archeryHint": "Tieni premuto per tendere, trascina per mirare, lascia per tirare",
   "archeryVolley": "Volée {n} di {total}",
   "@archeryVolley": { "placeholders": { "n": {"type":"int"}, "total": {"type":"int"} } },
   "archeryWind": "Vento {value} m/s",
@@ -590,5 +590,11 @@
   "dartsAdvice": "Per chiudere: {targets}",
   "@dartsAdvice": { "placeholders": { "targets": {"type":"String"} } },
   "dartsAim": "Mira: {target}",
-  "@dartsAim": { "placeholders": { "target": {"type":"String"} } }
+  "@dartsAim": { "placeholders": { "target": {"type":"String"} } },
+  "archeryCenter": "CENTRO",
+  "dartsDoubleN": "DOPPIO {n}",
+  "@dartsDoubleN": { "placeholders": { "n": {"type":"int"} } },
+  "dartsTripleN": "TRIPLO {n}",
+  "@dartsTripleN": { "placeholders": { "n": {"type":"int"} } },
+  "dartsBullseye": "BULL"
 }

@@ -7,6 +7,7 @@ import 'archery_painter.dart';
 import 'game_common.dart';
 import 'logic/archery_logic.dart';
 import 'rewarded_offer.dart';
+import 'score_pop.dart';
 
 /// Tiro con l'arco contro il telefono davanti all'anfiteatro di Tarragona.
 /// Tieni premuto e trascina per mirare, lascia per tirare.
@@ -22,11 +23,14 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
   late ArcheryGame _g;
   late final Ticker _ticker;
   double _t = 0; // tempo per l'oscillazione del mirino
-  Offset? _aim; // mira del dito (normalizzata), null = non si sta mirando
+  Offset? _aim; // mirino (normalizzato), null = non si sta mirando
+  double? _holdAt; // istante in cui hai iniziato a tendere l'arco
+  double _vibAt = -9; // istante dell'ultimo rilascio (vibrazione della corda)
+  int? _popId;
+  int _popCount = 0;
   final List<(Offset, int)> _stuck = [];
   final List<int> _stuckScores = [];
   (Offset, double, int)? _flying;
-  String? _popup;
   int _hintVolley = 0; // volée in cui l'aiuto è attivo
   int _gen = 0; // cambia a ogni nuova partita: ferma le attese della precedente
   bool _busy = false;
@@ -52,7 +56,8 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
       _stuck.clear();
       _stuckScores.clear();
       _flying = null;
-      _popup = null;
+      _holdAt = null;
+      _popId = null;
       _hintVolley = 0;
       _busy = false;
     });
@@ -83,10 +88,13 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
       _flying = null;
       _stuck.add((hit, who));
       _stuckScores.add(s);
-      _popup = s == 0 ? '0' : '+$s';
+      if (s == 10) _popId = ++_popCount;
     });
     return true;
   }
+
+  /// Quanto è teso l'arco: sale in 1,2 secondi.
+  double get _tension => _holdAt == null ? 0 : Curves.easeOut.transform(((_t - _holdAt!) / 1.2).clamp(0.0, 1.0));
 
   void _down() {
     if (!_myTurn) return;
@@ -97,7 +105,8 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
     }
     setState(() {
       _aim = Offset.zero;
-      _popup = null;
+      _holdAt = _t;
+      _popId = null;
     });
   }
 
@@ -107,14 +116,23 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
     setState(() => _aim = Offset(a.dx.clamp(-1.8, 1.8), a.dy.clamp(-1.8, 1.8)));
   }
 
+  void _cancel() => setState(() {
+        _aim = null;
+        _holdAt = null;
+      });
+
   Future<void> _release() async {
-    final aim = _aim;
+    final aim = _aim, power = _tension, held = _holdAt == null ? 0.0 : _t - _holdAt!;
     if (aim == null || !_myTurn) return;
+    if (held < .15) return _cancel(); // un tocco veloce non tira
+    final droop = (1 - power) * (1 - power) * 1.1; // poca tensione: la freccia cade in basso
     setState(() {
       _aim = null;
+      _holdAt = null;
+      _vibAt = _t;
       _busy = true;
     });
-    if (!await _fly(aim + _sway + _g.drift)) return;
+    if (!await _fly(aim + _sway + _g.drift + Offset(0, droop))) return;
     if (_g.turn == 1) {
       await _botVolley();
     } else {
@@ -124,7 +142,7 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
 
   Future<void> _botVolley() async {
     if (!await _wait(900)) return;
-    setState(() => _popup = null);
+    setState(() => _popId = null);
     while (!_g.isOver && _g.turn == 1) {
       if (!await _wait(650)) return;
       if (!await _fly(_g.botShot())) return;
@@ -196,17 +214,24 @@ class _ArcheryScreenState extends State<ArcheryScreen> with SingleTickerProvider
                 onPointerDown: (_) => _down(),
                 onPointerMove: (e) => _move(e.delta, scale),
                 onPointerUp: (_) => _release(),
-                onPointerCancel: (_) => setState(() => _aim = null),
-                child: CustomPaint(
-                  painter: ArcheryPainter(
-                    aim: _aim == null ? null : _aim! + _sway,
-                    hint: hintOn ? Offset.zero - _g.drift : null,
-                    stuck: _stuck,
-                    flying: _flying,
-                    popup: _popup,
+                onPointerCancel: (_) => _cancel(),
+                child: Stack(fit: StackFit.expand, children: [
+                  CustomPaint(
+                    painter: ArcheryPainter(
+                      tension: _tension,
+                      vib: (1 - (_t - _vibAt) / .8).clamp(0.0, 1.0),
+                      showArrow: _flying == null,
+                      aim: _aim == null ? null : _aim! + _sway,
+                      hint: hintOn ? Offset.zero - _g.drift : null,
+                      stuck: _stuck,
+                      flying: _flying,
+                    ),
                   ),
-                  child: const SizedBox.expand(),
-                ),
+                  Align(
+                    alignment: const Alignment(0, .1),
+                    child: BigScorePop(id: _popId, text: '10!', sub: l.archeryCenter),
+                  ),
+                ]),
               ),
             );
           }),

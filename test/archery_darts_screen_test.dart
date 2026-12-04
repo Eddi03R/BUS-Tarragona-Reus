@@ -28,7 +28,7 @@ void main() {
     for (var i = 0; i < 3; i++) {
       final g = await t.startGesture(t.getCenter(scene));
       await g.moveBy(const Offset(10, -10));
-      await t.pump(const Duration(milliseconds: 50));
+      await t.pump(const Duration(milliseconds: 400));
       await g.up();
       await t.pump(const Duration(seconds: 1)); // volo della freccia
     }
@@ -36,7 +36,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await t.pump(const Duration(milliseconds: 500));
     }
-    expect(find.text('Trascina per mirare, lascia per tirare'), findsOneWidget);
+    expect(find.text('Tieni premuto per tendere, trascina per mirare, lascia per tirare'), findsOneWidget);
     expect(find.text('Volée 2 di 5'), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());

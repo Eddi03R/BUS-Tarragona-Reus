@@ -553,8 +553,8 @@
   "reminderChannel": "Recordatoris de viatges",
   "reminderBody": "{minutes, plural, =1{El teu autobús surt d'aquí a 1 minut} other{El teu autobús surt d'aquí a {minutes} minuts}}",
   "gameArchery": "Tir amb arc",
-  "gameArcheryHow": "Repta el telèfon davant de l'amfiteatre de Tarragona: 5 tandes de 3 fletxes cadascú. Mantén premut i arrossega per apuntar: els punts mostren on arriba la fletxa, però la mira oscil·la amb la respiració i el vent la desvia. Deixa anar el dit per tirar. Com més a prop del centre, més punts (d'1 a 10). Com més difícil, més vent i oscil·lació.",
-  "archeryHint": "Arrossega per apuntar, deixa anar per tirar",
+  "gameArcheryHow": "Repta el telèfon davant de l'amfiteatre de Tarragona: 5 tandes de 3 fletxes cadascú. Mantén premut per tensar l'arc (com més el tenses, més recta i lluny va la fletxa) i arrossega per moure la mira: oscil·la amb la respiració i el vent desvia la fletxa. Deixa anar el dit per tirar. Com més a prop del centre, més punts (d'1 a 10). Com més difícil, més vent i oscil·lació.",
+  "archeryHint": "Mantén per tensar, arrossega per apuntar, deixa anar per tirar",
   "archeryVolley": "Tanda {n} de {total}",
   "archeryWind": "Vent {value} m/s",
   "gameDarts": "Dards",
@@ -565,5 +565,9 @@
   "dartsBust": "T'has passat!",
   "dartsOut": "Fora",
   "dartsAdvice": "Per tancar: {targets}",
-  "dartsAim": "Apunta: {target}"
+  "dartsAim": "Apunta: {target}",
+  "archeryCenter": "CENTRE",
+  "dartsDoubleN": "DOBLE {n}",
+  "dartsTripleN": "TRIPLE {n}",
+  "dartsBullseye": "DIANA"
 }

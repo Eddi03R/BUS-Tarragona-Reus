@@ -4,7 +4,7 @@ import 'logic/darts_logic.dart';
 
 /// Bersaglio delle freccette con centro [c] e bordo del doppio a raggio [r]
 /// (i numeri stanno fuori, fino a circa 1,25 r). [highlight] = settore consigliato.
-void paintDartboard(Canvas c, Offset center, double r, {DartTarget? highlight, bool numbers = true}) {
+void paintDartboard(Canvas c, Offset center, double r, {DartTarget? highlight, DartTarget? flash, bool numbers = true}) {
   final p = Paint();
   c.drawCircle(center, r * (numbers ? 1.27 : 1.12), p..color = const Color(0xFF151515));
   Path ring(double r1, double r2, double a1, double a2) => Path()
@@ -23,7 +23,8 @@ void paintDartboard(Canvas c, Offset center, double r, {DartTarget? highlight, b
     final a1 = (i * 18 - 9 - 90) * pi / 180, a2 = (i * 18 + 9 - 90) * pi / 180;
     final dark = i.isEven;
     for (final (b1, b2, m) in bands) {
-      final hot = highlight != null && highlight.value == n && highlight.mult == m;
+      final hot = (highlight != null && highlight.value == n && highlight.mult == m) ||
+          (flash != null && flash.value == n && flash.mult == m);
       p.color = hot
           ? const Color(0xFFFFD23F)
           : m == 1
@@ -41,11 +42,9 @@ void paintDartboard(Canvas c, Offset center, double r, {DartTarget? highlight, b
       tp.paint(c, center + Offset(cos(a), sin(a)) * r * 1.14 - Offset(tp.width / 2, tp.height / 2));
     }
   }
-  final bullHot = highlight?.value == 25;
-  c.drawCircle(center, DartsGame.rOuterBull * r,
-      p..color = bullHot && highlight!.mult == 1 ? const Color(0xFFFFD23F) : const Color(0xFF1D9A4A));
-  c.drawCircle(center, DartsGame.rBull * r,
-      p..color = bullHot && highlight!.mult == 2 ? const Color(0xFFFFD23F) : const Color(0xFFE23B45));
+  bool bull(int m) => (highlight?.value == 25 && highlight!.mult == m) || (flash?.value == 25 && flash!.mult == m);
+  c.drawCircle(center, DartsGame.rOuterBull * r, p..color = bull(1) ? const Color(0xFFFFD23F) : const Color(0xFF1D9A4A));
+  c.drawCircle(center, DartsGame.rBull * r, p..color = bull(2) ? const Color(0xFFFFD23F) : const Color(0xFFE23B45));
 }
 
 /// Freccetta vista da dietro-sotto, punta in alto; [s] = altezza.
@@ -80,20 +79,30 @@ void paintDart(Canvas c, Offset base, double s, Color color, {double angle = 0})
 
 /// Scena delle freccette: muro giallo ErasBus con i bus in filigrana, fascia
 /// rossa e bianca come la livrea, fermata e strada con la linea gialla.
-/// Spazio virtuale 300 × 420.
+/// Tabellone grande (quasi tutta la larghezza) e due linee di mira che lo attraversano.
+/// Spazio virtuale 300 × 480.
 class DartsPainter extends CustomPainter {
-  static const vw = 300.0, vh = 420.0;
-  static const boardC = Offset(150, 165), boardR = 82.0;
-  static const barY = 298.0, barX0 = 56.0, barX1 = 244.0; // cursore ↔
-  static const vBarX = 20.0, vBarY0 = 70.0, vBarY1 = 260.0; // cursore ↕
-  static const reach = 1.15; // i cursori coprono un po' più del bersaglio
+  static const vw = 300.0, vh = 480.0;
+  static const boardC = Offset(150, 215), boardR = 112.0;
+  static const reach = 1.15; // le linee di mira coprono un po' più del bersaglio
 
-  final double? u, v; // cursori in [-1, 1] (null = nascosto)
+  final double? u, v; // linee di mira in [-1, 1] (null = nascoste): u verticale che corre ↔, v orizzontale che corre ↕
   final List<(Offset, int)> stuck; // freccette piantate: punto normalizzato, chi (0 tu, 1 telefono)
   final (Offset, double, int)? flying; // punto, avanzamento 0..1, chi
-  final DartTarget? highlight;
+  final DartTarget? highlight; // settore evidenziato (aiuto)
+  final DartTarget? flash; // settore colpito che lampeggia
+  final double shake; // scossone dell'ultima freccetta piantata (1 → 0)
   final bool showHand;
-  DartsPainter({this.u, this.v, this.stuck = const [], this.flying, this.highlight, this.showHand = true});
+  DartsPainter({
+    this.u,
+    this.v,
+    this.stuck = const [],
+    this.flying,
+    this.highlight,
+    this.flash,
+    this.shake = 0,
+    this.showHand = true,
+  });
 
   static Offset toScene(Offset p) => boardC + p * boardR;
   static const who = [Color(0xFFFF5F57), Color(0xFF39A7E8)];
@@ -108,7 +117,7 @@ class DartsPainter extends CustomPainter {
     canvas.drawRect(const Rect.fromLTWH(0, 0, vw, vh), p..color = const Color(0xFFFFC93C));
     // bus in filigrana
     p.color = const Color(0x1FB2400F);
-    for (var y = 6.0, row = 0; y < 330; y += 46, row++) {
+    for (var y = 6.0, row = 0; y < 380; y += 46, row++) {
       for (var x = (row.isEven ? 6.0 : 40.0); x < vw; x += 70) {
         canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, y, 40, 17), const Radius.circular(5)), p);
         canvas.drawCircle(Offset(x + 9, y + 18), 4, p);
@@ -116,71 +125,61 @@ class DartsPainter extends CustomPainter {
       }
     }
     // livrea
-    canvas.drawRect(const Rect.fromLTWH(0, 326, vw, 38), p..color = const Color(0xFFD63A2F));
-    canvas.drawRect(const Rect.fromLTWH(0, 334, vw, 6), p..color = Colors.white);
+    canvas.drawRect(const Rect.fromLTWH(0, 392, vw, 38), p..color = const Color(0xFFD63A2F));
+    canvas.drawRect(const Rect.fromLTWH(0, 400, vw, 6), p..color = Colors.white);
     p.color = const Color(0xFFFFE7A3);
     for (final x in [14.0, 58.0, 208.0, 252.0]) {
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, 346, 34, 11), const Radius.circular(3)), p);
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, 412, 34, 11), const Radius.circular(3)), p);
     }
     // strada
-    canvas.drawRect(const Rect.fromLTWH(0, 364, vw, 56), p..color = const Color(0xFF3A3640));
-    canvas.drawRect(const Rect.fromLTWH(0, 364, vw, 6), p..color = const Color(0xFF9A96A0));
+    canvas.drawRect(const Rect.fromLTWH(0, 430, vw, 50), p..color = const Color(0xFF3A3640));
+    canvas.drawRect(const Rect.fromLTWH(0, 430, vw, 6), p..color = const Color(0xFF9A96A0));
     p.color = const Color(0xFFFFC93C);
     for (var x = 0.0; x < vw; x += 36) {
-      canvas.drawRect(Rect.fromLTWH(x, 398, 22, 4), p);
+      canvas.drawRect(Rect.fromLTWH(x, 462, 22, 4), p);
     }
-    // fermata ErasBus
-    canvas.drawRect(const Rect.fromLTWH(275, 232, 4, 134), p..color = const Color(0xFF5B5560));
-    canvas.drawCircle(const Offset(277, 226), 15, p..color = const Color(0xFFFFC93C));
-    canvas.drawCircle(const Offset(277, 226), 15, Paint()
-      ..color = const Color(0xFFD63A2F)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.5);
-    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(269, 219, 16, 9), const Radius.circular(2.5)),
-        p..color = const Color(0xFFD63A2F));
-    canvas.drawCircle(const Offset(273, 229), 2.2, p..color = const Color(0xFF2B2233));
-    canvas.drawCircle(const Offset(281, 229), 2.2, p);
 
-    // bersaglio
-    canvas.drawCircle(boardC + const Offset(6, 7), boardR * 1.27, p..color = const Color(0x26000000));
-    paintDartboard(canvas, boardC, boardR, highlight: highlight);
-    for (final (pt, w) in stuck) {
-      final s = toScene(pt);
-      paintDart(canvas, s + const Offset(4, 18), 22, who[w], angle: -.25);
+    // bersaglio grande
+    canvas.drawCircle(boardC + const Offset(5, 6), boardR * 1.2, p..color = const Color(0x2E000000));
+    paintDartboard(canvas, boardC, boardR, highlight: highlight, flash: flash);
+    for (var i = 0; i < stuck.length; i++) {
+      final (pt, w) = stuck[i];
+      var s = toScene(pt) + const Offset(4, 18);
+      if (i == stuck.length - 1 && shake > 0) {
+        s += Offset(sin(shake * 40) * 3 * shake, cos(shake * 33) * 2 * shake);
+      }
+      paintDart(canvas, s, 30, who[w], angle: -.25);
     }
     if (flying != null) {
       final (pt, t, w) = flying!;
-      final from = const Offset(150, 395), to = toScene(pt) + const Offset(4, 18);
+      final from = const Offset(150, 452), to = toScene(pt) + const Offset(4, 18);
       final e = 1 - (1 - t) * (1 - t);
-      paintDart(canvas, Offset.lerp(from, to, e)! - Offset(0, sin(t * pi) * 30), 70 - 48 * e, who[w], angle: -.25 * e);
+      paintDart(canvas, Offset.lerp(from, to, e)! - Offset(0, sin(t * pi) * 36), 78 - 48 * e, who[w], angle: -.25 * e);
     }
 
-    // cursori
-    final track = Paint()..color = const Color(0xFF2B2233);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(barX0 - 6, barY - 6, barX1 + 6, barY + 6), const Radius.circular(6)), track);
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTRB(vBarX - 5, vBarY0 - 6, vBarX + 5, vBarY1 + 6), const Radius.circular(5)),
-        p..color = const Color(0x80FFFFFF));
-    final knob = Paint()..color = Colors.white;
+    // linee di mira
+    final line = Paint()
+      ..color = const Color(0xE6FFFFFF)
+      ..strokeWidth = 2.2;
+    final shadow = Paint()
+      ..color = const Color(0x552B2233)
+      ..strokeWidth = 4.4;
+    final span = boardR * 1.25;
     if (u != null) {
       final x = boardC.dx + u! * boardR * reach;
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, barY), width: 5, height: 26), const Radius.circular(2.5)), knob);
-      canvas.drawLine(Offset(x, boardC.dy - boardR * 1.2), Offset(x, barY - 14), Paint()
-        ..color = const Color(0x66FFFFFF)
-        ..strokeWidth = 1.5);
+      canvas.drawLine(Offset(x, boardC.dy - span), Offset(x, boardC.dy + span), shadow);
+      canvas.drawLine(Offset(x, boardC.dy - span), Offset(x, boardC.dy + span), line);
     }
-    if (v != null) {
-      final y = boardC.dy + v! * boardR * reach;
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(vBarX, y), width: 20, height: 5), const Radius.circular(2.5)),
-          Paint()..color = const Color(0xFF2B2233));
-      if (u != null) {
-        canvas.drawCircle(Offset(boardC.dx + u! * boardR * reach, y), 7, Paint()
-          ..color = Colors.white
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5);
-      }
+    if (v != null && u != null) {
+      final y = boardC.dy + v! * boardR * reach, x = boardC.dx + u! * boardR * reach;
+      canvas.drawLine(Offset(boardC.dx - span, y), Offset(boardC.dx + span, y), shadow);
+      canvas.drawLine(Offset(boardC.dx - span, y), Offset(boardC.dx + span, y), line);
+      canvas.drawCircle(Offset(x, y), 9, Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.6);
     }
-    if (showHand && flying == null) paintDart(canvas, const Offset(150, 400), 70, who[0]);
+    if (showHand && flying == null) paintDart(canvas, const Offset(150, 470), 78, who[0]);
     canvas.restore();
   }
 

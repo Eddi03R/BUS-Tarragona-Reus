@@ -553,8 +553,8 @@
   "reminderChannel": "Fahrt-Erinnerungen",
   "reminderBody": "{minutes, plural, =1{Dein Bus fährt in 1 Minute ab} other{Dein Bus fährt in {minutes} Minuten ab}}",
   "gameArchery": "Bogenschießen",
-  "gameArcheryHow": "Tritt vor dem Amphitheater von Tarragona gegen das Handy an: 5 Passen mit je 3 Pfeilen. Halten und ziehen zum Zielen: die Punkte zeigen, wo der Pfeil landet, aber das Visier schwankt mit dem Atem und der Wind treibt den Pfeil ab. Finger loslassen zum Schießen. Je näher an der Mitte, desto mehr Punkte (1 bis 10). Schwerer heißt mehr Wind und Schwanken.",
-  "archeryHint": "Ziehen zum Zielen, loslassen zum Schießen",
+  "gameArcheryHow": "Tritt vor dem Amphitheater von Tarragona gegen das Handy an: 5 Passen mit je 3 Pfeilen. Halten spannt den Bogen (je stärker, desto gerader und weiter fliegt der Pfeil), ziehen bewegt das Visier: es schwankt mit dem Atem und der Wind treibt den Pfeil ab. Finger loslassen zum Schießen. Je näher an der Mitte, desto mehr Punkte (1 bis 10). Schwerer heißt mehr Wind und Schwanken.",
+  "archeryHint": "Halten zum Spannen, ziehen zum Zielen, loslassen zum Schießen",
   "archeryVolley": "Passe {n} von {total}",
   "archeryWind": "Wind {value} m/s",
   "gameDarts": "Darts",
@@ -565,5 +565,9 @@
   "dartsBust": "Überworfen!",
   "dartsOut": "Daneben",
   "dartsAdvice": "Zum Checkout: {targets}",
-  "dartsAim": "Ziel: {target}"
+  "dartsAim": "Ziel: {target}",
+  "archeryCenter": "MITTE",
+  "dartsDoubleN": "DOPPEL {n}",
+  "dartsTripleN": "TRIPLE {n}",
+  "dartsBullseye": "BULL"
 }
