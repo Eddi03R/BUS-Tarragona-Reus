@@ -1,9 +1,4 @@
-Podio del reto de la semana siempre visible; widgets de Clasificación corregidos.
-Nuevo widget Clasificación para la pantalla de inicio (pequeño y mediano); en iPhone llega también el widget Próximo bus.
-Puedes eliminar tus datos de juego en Ajustes → Privacidad y estadísticas.
-Clasificaciones de los juegos: toca el icono de perfil, elige un nombre de usuario y compárate con otros jugadores.
-Reto de la semana: cada semana un juego distinto, gana quien consigue más victorias.
-Tu perfil: nivel, trofeos y ganadas/perdidas de cada juego.
-Ayuda con anuncio en todos los juegos: una pista, una vida extra o deshacer (gratis con la suscripción "sin anuncios").
-Tres juegos nuevos: Mastermind, Ahorcado y Ordena los colores, con una melodía para cada juego.
+Dos juegos nuevos: Tiro con arco y Dardos.
+Recordatorios de viajes: toca la campana en un viaje y recibe el aviso "Tu autobús sale en x minutos".
+La Carrera del minibús tiene una portada nueva; el botón Contacto tiene un asunto reconocible.
 Mejoras y correcciones.

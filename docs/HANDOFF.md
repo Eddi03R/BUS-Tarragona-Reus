@@ -8,7 +8,7 @@ Documento per iniziare una nuova sessione senza perdere il contesto. **Sezione 4
 
 **Regole dell'utente (valgono sempre):**
 1. Parla **italiano**; risposte concise, lavoro diretto e minimale.
-2. **Pubblica SOLO quando lo dice lui** ("Pubblica sito" = solo web; "Pubblica entrambi"/"pubblica sito e app" = web + Android). Mai fare deploy di iniziativa. Se dice "quando finito avvisami con *fatto* e pubblica", prima verifica (Tests + Build Check verdi), poi pubblica, poi scrivi "fatto".
+2. **Pubblica SOLO quando lo dice lui** ("Pubblica sito" = solo web; "Rilascia/Pubblica sito e app" (2026-12-04) = web + Android test interni + iOS TestFlight, come "Pubblica" qui sotto). Mai fare deploy di iniziativa. Se dice "quando finito avvisami con *fatto* e pubblica", prima verifica (Tests + Build Check verdi), poi pubblica, poi scrivi "fatto".
 3. Non vuole usare il terminale: tutto passa da GitHub Actions + richieste a Claude.
 4. Chiede idee/mockup **prima** di grafiche importanti (artifact HTML).
 5. Branch: si lavora sul branch assegnato dalla sessione (es. `ccr-…`), poi merge/fast-forward su `master` solo al rilascio. **Nessuna PR** se non richiesta. I tag non si possono pushare da qui: lo crea il workflow.

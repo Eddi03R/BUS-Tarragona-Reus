@@ -1,9 +1,4 @@
-Podest der Challenge der Woche immer sichtbar; Ranglisten-Widgets korrigiert.
-Neues Ranglisten-Widget für den Startbildschirm (klein und mittel); auf dem iPhone kommt auch das Widget Nächster Bus.
-Du kannst deine Spieldaten unter Einstellungen → Datenschutz und Statistiken löschen.
-Ranglisten der Spiele: Tippe auf das Profilsymbol, wähle einen Benutzernamen und vergleiche dich mit anderen Spielern.
-Challenge der Woche: jede Woche ein anderes Spiel, die meisten Siege gewinnen.
-Dein Profil: Level, Trophäen und Siege/Niederlagen für jedes Spiel.
-Hilfe mit Werbung in allen Spielen: ein Tipp, ein zusätzliches Leben oder Rückgängig (kostenlos mit dem Abo "ohne Werbung").
-Drei neue Spiele: Mastermind, Galgenraten und Farben sortieren, mit einer Melodie für jedes Spiel.
-Verbesserungen und Fehlerbehebungen.
+Zwei neue Spiele: Bogenschießen und Darts.
+Fahrt-Erinnerungen: Tippe auf die Glocke bei einer Fahrt und erhalte die Meldung "Dein Bus fährt in x Minuten ab".
+Das Minibus-Rennen hat ein neues Titelbild; der Kontakt-Button hat einen erkennbaren Betreff.
+Verbesserungen und Korrekturen.

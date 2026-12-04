@@ -1,9 +1,4 @@
-Podi del repte de la setmana sempre visible; widgets de Classificació corregits.
-Nou widget Classificació per a la pantalla d'inici (petit i mitjà); a l'iPhone arriba també el widget Proper bus.
-Pots eliminar les teves dades de joc a Configuració → Privacitat i estadístiques.
-Classificacions dels jocs: toca la icona de perfil, tria un nom d'usuari i compara't amb altres jugadors.
-Repte de la setmana: cada setmana un joc diferent, guanya qui fa més victòries.
-El teu perfil: nivell, trofeus i guanyades/perdudes de cada joc.
-Ajuda amb anunci a tots els jocs: una pista, una vida extra o desfer (gratis amb la subscripció "sense anuncis").
-Tres jocs nous: Mastermind, Penjat i Ordena els colors, amb una cançó per a cada joc.
+Dos jocs nous: Tir amb arc i Dards.
+Recordatoris de viatges: toca la campana en un viatge i rep l'avís "El teu autobús surt d'aquí a x minuts".
+La Cursa del minibús té una portada nova; el botó Contacte té un assumpte reconeixible.
 Millores i correccions.
