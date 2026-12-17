@@ -33,7 +33,7 @@ void main() {
       await t.pumpWidget(_app(PinballScreen(theme: th)));
       await t.pump(const Duration(milliseconds: 100));
       await t.pump(const Duration(milliseconds: 100));
-      expect(t.getRect(find.byType(Listener).last).bottom, lessThan(780 - 76));
+      expect(t.getRect(find.byType(Listener).last).bottom, lessThan(780 - 76 - 1));
       debugDefaultTargetPlatformOverride = null;
       await t.pumpWidget(const SizedBox());
     });

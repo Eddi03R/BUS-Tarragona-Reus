@@ -176,8 +176,7 @@ class _PinballScreenState extends State<PinballScreen>
       builder: (context, cons) {
         // Durante la partita la pagina non scorre: il tavolo deve stare tutto sopra il banner.
         final media = MediaQuery.of(context);
-        final natural =
-            cons.maxWidth * (neon ? 322 / 300 : PinballGame.h / PinballGame.w);
+        final natural = cons.maxWidth * PinballGame.h / PinballGame.w;
         final reserve =
             (AdsController.instance.showAds ? 64 : 0) +
             media.padding.bottom +
