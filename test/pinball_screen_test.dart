@@ -28,6 +28,16 @@ void main() {
   });
 
   for (final th in PinTheme.values) {
+    testWidgets('pinball ${th.name}: il tavolo sta tutto in schermo (schermo corto)', (t) async {
+      await t.binding.setSurfaceSize(const Size(411, 780));
+      await t.pumpWidget(_app(PinballScreen(theme: th)));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(t.getRect(find.byType(Listener).last).bottom, lessThan(780 - 76));
+      debugDefaultTargetPlatformOverride = null;
+      await t.pumpWidget(const SizedBox());
+    });
+
     testWidgets('pinball ${th.name}: palette a tocco, nessun errore', (t) async {
       await t.binding.setSurfaceSize(const Size(420, 1400));
       await t.pumpWidget(_app(PinballScreen(theme: th)));
