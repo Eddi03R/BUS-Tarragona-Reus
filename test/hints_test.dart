@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reus_tarragona_bus/games/archery_screen.dart';
+import 'package:reus_tarragona_bus/games/pinball_screen.dart';
 import 'package:reus_tarragona_bus/games/battleship_screen.dart';
 import 'package:reus_tarragona_bus/games/darts_screen.dart';
 import 'package:reus_tarragona_bus/games/briscola_screen.dart';
@@ -50,6 +51,7 @@ void main() {
     'tris': () => const TicTacToeScreen(),
     'tiro con l\'arco': () => const ArcheryScreen(),
     'freccette': () => const DartsScreen(),
+    'pinball': () => const PinballScreen(),
     'dama': () => const CheckersScreen(),
     'briscola': () => const BriscolaScreen(),
     'connessioni': () => const ConnectionsScreen(),

@@ -569,5 +569,17 @@
   "archeryCenter": "BULLSEYE",
   "dartsDoubleN": "DOUBLE {n}",
   "dartsTripleN": "TRIPLE {n}",
-  "dartsBullseye": "BULL"
+  "dartsBullseye": "BULL",
+  "gamePinball": "Pinball",
+  "gamePinballHow": "Tap left or right to work the flippers and keep the ball in play. Hit the bumpers, light the three bus stops for the multiplier and the letters B-U-S for the bonus. You get three balls; if you lose them all you can watch a video for one more.",
+  "pinballThemeNeon": "Neon night",
+  "pinballThemeDay": "Daytime",
+  "pinballBall": "Ball {n}/{total}",
+  "pinballTap": "Tap left or right for the flippers",
+  "pinballExtraNote": "If you lose all your balls you can watch a video for an extra one",
+  "pinballStopsBonus": "STOPS COMPLETE",
+  "pinballBusBonus": "B-U-S BONUS",
+  "rewardedBallTitle": "One more ball?",
+  "rewardedBallMessage": "Watch a short ad to play one extra ball, keeping your score.",
+  "rewardedBallButton": "One more ball"
 }

@@ -1,4 +1,2 @@
-Zwei neue Spiele: Bogenschießen und Darts.
-Fahrt-Erinnerungen: Tippe auf die Glocke bei einer Fahrt und erhalte die Meldung "Dein Bus fährt in x Minuten ab".
-Das Minibus-Rennen hat ein neues Titelbild; der Kontakt-Button hat einen erkennbaren Betreff.
-Verbesserungen und Korrekturen.
+Neues Spiel: Flipper, mit zwei Tischen (Neonnacht und Comic-Tag), drei Kugeln und einem Video für eine zusätzliche.
+Verbesserungen und Fehlerbehebungen.

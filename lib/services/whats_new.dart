@@ -99,6 +99,23 @@ class WhatsNew {
         'Fahrt-Erinnerungen: Tippe auf die Glocke bei einer Fahrt und erhalte die Meldung "Dein Bus fährt in x Minuten ab" (nur App).',
       ],
     },
+    '1.0.4': {
+      'it': [
+        'Gioco nuovo: Pinball, con due tavoli (Notte neon e Giorno a fumetto), tre palline e un video per averne una in più.',
+      ],
+      'en': [
+        'New game: Pinball, with two tables (Neon night and Cartoon day), three balls and a video for an extra one.',
+      ],
+      'es': [
+        'Juego nuevo: Pinball, con dos mesas (Noche neón y Día de cómic), tres bolas y un vídeo para tener una más.',
+      ],
+      'ca': [
+        'Joc nou: Pinball, amb dues taules (Nit neó i Dia de còmic), tres boles i un vídeo per tenir-ne una de més.',
+      ],
+      'de': [
+        'Neues Spiel: Flipper, mit zwei Tischen (Neonnacht und Comic-Tag), drei Kugeln und einem Video für eine zusätzliche.',
+      ],
+    },
   };
 
   /// Cosa si ricorda come "già visto": versione + edizione ("1.0.2-2").

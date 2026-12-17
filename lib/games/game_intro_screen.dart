@@ -11,6 +11,8 @@ import 'briscola_screen.dart';
 import 'race_screen.dart';
 import 'archery_screen.dart';
 import 'darts_screen.dart';
+import 'pinball_painter.dart' show PinTheme;
+import 'pinball_screen.dart';
 import 'battleship_screen.dart';
 import 'connections_screen.dart';
 import 'flappy_screen.dart';
@@ -62,6 +64,7 @@ String gameTitle(AppLocalizations l, GameKind kind) => switch (kind) {
     GameKind.waterSort => l.gameWaterSort,
     GameKind.archery => l.gameArchery,
     GameKind.darts => l.gameDarts,
+    GameKind.pinball => l.gamePinball,
     };
 
 /// Pagina prima della partita: spiegazione breve del gioco e scelta della
@@ -78,12 +81,14 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
   Difficulty _difficulty = Difficulty.easy;
   bool _wordleDaily = true;
   bool _night = false; // Corsa del minibus: ambientazione
+  bool _pinNeon = true; // Pinball: tavolo "notte neon" o "giorno"
 
   static const _noDifficulty = {
     GameKind.wordle,
     GameKind.quiz,
     GameKind.connections,
     GameKind.solitaire,
+    GameKind.pinball,
   };
   // Parola del giorno: la difficoltà (numero di tentativi) vale solo per la
   // parola casuale; quella di oggi è uguale per tutti.
@@ -120,6 +125,7 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
         GameKind.waterSort => l.gameWaterSortHow,
         GameKind.archery => l.gameArcheryHow,
         GameKind.darts => l.gameDartsHow,
+        GameKind.pinball => l.gamePinballHow,
       };
 
   Widget _game() => switch (widget.kind) {
@@ -150,6 +156,7 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
         GameKind.waterSort => WaterSortScreen(difficulty: _difficulty),
         GameKind.archery => ArcheryScreen(difficulty: _difficulty),
         GameKind.darts => DartsScreen(difficulty: _difficulty),
+        GameKind.pinball => PinballScreen(theme: _pinNeon ? PinTheme.neon : PinTheme.day),
       };
 
   Color get _levelColor => switch (_difficulty) {
@@ -184,7 +191,7 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
                       color: gameStyle(widget.kind).bg,
                       borderRadius: BorderRadius.circular(22),
                     ),
-                    child: SizedBox(height: 170, child: GameArt(widget.kind, night: _night)),
+                    child: SizedBox(height: 170, child: GameArt(widget.kind, night: widget.kind == GameKind.pinball ? _pinNeon : _night)),
                   ),
                   const SizedBox(height: 20),
                   Text(_title(l),
@@ -240,6 +247,30 @@ class _GameIntroScreenState extends State<GameIntroScreen> {
                             label: l.raceNight,
                             selected: _night,
                             onTap: () => setState(() => _night = true),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (widget.kind == GameKind.pinball) ...[
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _ModeButton(
+                            icon: Icons.nightlight_round,
+                            label: l.pinballThemeNeon,
+                            selected: _pinNeon,
+                            onTap: () => setState(() => _pinNeon = true),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _ModeButton(
+                            icon: Icons.wb_sunny_rounded,
+                            label: l.pinballThemeDay,
+                            selected: !_pinNeon,
+                            onTap: () => setState(() => _pinNeon = false),
                           ),
                         ),
                       ],

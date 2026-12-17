@@ -596,5 +596,18 @@
   "@dartsDoubleN": { "placeholders": { "n": {"type":"int"} } },
   "dartsTripleN": "TRIPLO {n}",
   "@dartsTripleN": { "placeholders": { "n": {"type":"int"} } },
-  "dartsBullseye": "BULL"
+  "dartsBullseye": "BULL",
+  "gamePinball": "Pinball",
+  "gamePinballHow": "Tocca a sinistra o a destra per azionare le palette e tieni la palla in gioco. Colpisci i paraurti, accendi le tre fermate per il moltiplicatore e le lettere B-U-S per il bonus. Hai tre palle; se le perdi tutte puoi guardare un video per averne una in più.",
+  "pinballThemeNeon": "Notte neon",
+  "pinballThemeDay": "Giorno",
+  "pinballBall": "Palla {n}/{total}",
+  "@pinballBall": { "placeholders": { "n": {"type":"int"}, "total": {"type":"int"} } },
+  "pinballTap": "Tocca a sinistra o a destra per le palette",
+  "pinballExtraNote": "Se perdi tutte le palle puoi guardare un video per averne una in più",
+  "pinballStopsBonus": "FERMATE COMPLETE",
+  "pinballBusBonus": "BONUS B-U-S",
+  "rewardedBallTitle": "Una pallina in più?",
+  "rewardedBallMessage": "Guarda una breve pubblicità per giocare una pallina in più, tenendo il punteggio.",
+  "rewardedBallButton": "Una pallina in più"
 }

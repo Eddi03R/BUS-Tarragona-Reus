@@ -1,4 +1,2 @@
-Dos jocs nous: Tir amb arc i Dards.
-Recordatoris de viatges: toca la campana en un viatge i rep l'avís "El teu autobús surt d'aquí a x minuts".
-La Cursa del minibús té una portada nova; el botó Contacte té un assumpte reconeixible.
+Joc nou: Pinball, amb dues taules (Nit neó i Dia de còmic), tres boles i un vídeo per tenir-ne una de més.
 Millores i correccions.

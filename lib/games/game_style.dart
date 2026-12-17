@@ -37,6 +37,7 @@ GameStyle gameStyle(GameKind k) => switch (k) {
       GameKind.waterSort => const GameStyle(Color(0xFF0B3D5C), Color(0xFF80DEEA)),
       GameKind.archery => const GameStyle(Color(0xFFBFF3F7), Color(0xFF2A7F3F)),
       GameKind.darts => const GameStyle(Color(0xFFF39C7A), Color(0xFF5A2020)),
+      GameKind.pinball => const GameStyle(Color(0xFF2B1766), Color(0xFFFFB84D)),
     };
 
 /// Giochi aggiunti da poco (data di uscita): mostrano il nastro "Nuovo!" per
@@ -59,6 +60,7 @@ final Map<GameKind, DateTime> gameAddedOn = {
   GameKind.waterSort: DateTime(2026, 11, 25),
   GameKind.archery: DateTime(2026, 12, 3),
   GameKind.darts: DateTime(2026, 12, 3),
+  GameKind.pinball: DateTime(2026, 12, 18),
 };
 
 bool isNewGame(GameKind k, [DateTime? now]) {

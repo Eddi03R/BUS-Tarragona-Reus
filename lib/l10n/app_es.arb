@@ -569,5 +569,17 @@
   "archeryCenter": "CENTRO",
   "dartsDoubleN": "DOBLE {n}",
   "dartsTripleN": "TRIPLE {n}",
-  "dartsBullseye": "DIANA"
+  "dartsBullseye": "DIANA",
+  "gamePinball": "Pinball",
+  "gamePinballHow": "Toca a la izquierda o a la derecha para accionar las paletas y mantén la bola en juego. Golpea los bumpers, enciende las tres paradas para el multiplicador y las letras B-U-S para la bonificación. Tienes tres bolas; si las pierdes todas puedes ver un vídeo para tener una más.",
+  "pinballThemeNeon": "Noche de neón",
+  "pinballThemeDay": "Día",
+  "pinballBall": "Bola {n}/{total}",
+  "pinballTap": "Toca a la izquierda o a la derecha para las paletas",
+  "pinballExtraNote": "Si pierdes todas las bolas puedes ver un vídeo para tener una extra",
+  "pinballStopsBonus": "¡PARADAS COMPLETAS!",
+  "pinballBusBonus": "BONUS B-U-S",
+  "rewardedBallTitle": "¿Una bola más?",
+  "rewardedBallMessage": "Mira un anuncio breve para jugar una bola extra, conservando la puntuación.",
+  "rewardedBallButton": "Una bola más"
 }

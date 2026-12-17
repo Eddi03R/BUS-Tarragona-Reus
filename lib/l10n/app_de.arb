@@ -569,5 +569,17 @@
   "archeryCenter": "MITTE",
   "dartsDoubleN": "DOPPEL {n}",
   "dartsTripleN": "TRIPLE {n}",
-  "dartsBullseye": "BULL"
+  "dartsBullseye": "BULL",
+  "gamePinball": "Flipper",
+  "gamePinballHow": "Tippe links oder rechts, um die Flipper zu bedienen, und halte die Kugel im Spiel. Triff die Bumper, leuchte die drei Haltestellen für den Multiplikator und die Buchstaben B-U-S für den Bonus. Du hast drei Kugeln; wenn du alle verlierst, kannst du ein Video für eine weitere ansehen.",
+  "pinballThemeNeon": "Neonnacht",
+  "pinballThemeDay": "Tag",
+  "pinballBall": "Kugel {n}/{total}",
+  "pinballTap": "Tippe links oder rechts für die Flipper",
+  "pinballExtraNote": "Wenn du alle Kugeln verlierst, kannst du ein Video für eine zusätzliche ansehen",
+  "pinballStopsBonus": "HALTESTELLEN KOMPLETT",
+  "pinballBusBonus": "B-U-S-BONUS",
+  "rewardedBallTitle": "Noch eine Kugel?",
+  "rewardedBallMessage": "Sieh dir eine kurze Werbung an, um eine zusätzliche Kugel zu spielen. Dein Punktestand bleibt erhalten.",
+  "rewardedBallButton": "Noch eine Kugel"
 }

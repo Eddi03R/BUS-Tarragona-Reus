@@ -32,6 +32,10 @@ enum Sfx {
   tubeDone('tubedone', 0.85),
   letterOk('letter_ok', 0.85),
   letterNo('letter_no', 0.85),
+  pinFlipper('pin_flipper', 0.8),
+  pinBumper('pin_bumper', 0.7),
+  pinLaunch('pin_launch', 0.8),
+  pinDrain('pin_drain', 0.9),
 
   /// Musica di sottofondo (loop) della Corsa del minibus: giorno e notte.
   raceDay('race_day', 0.4, long: true),

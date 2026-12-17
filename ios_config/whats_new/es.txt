@@ -1,4 +1,2 @@
-Dos juegos nuevos: Tiro con arco y Dardos.
-Recordatorios de viajes: toca la campana en un viaje y recibe el aviso "Tu autobús sale en x minutos".
-La Carrera del minibús tiene una portada nueva; el botón Contacto tiene un asunto reconocible.
+Juego nuevo: Pinball, con dos mesas (Noche neón y Día de cómic), tres bolas y un vídeo para tener una más.
 Mejoras y correcciones.

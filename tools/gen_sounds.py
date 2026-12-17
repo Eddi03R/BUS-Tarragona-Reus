@@ -464,6 +464,37 @@ def music_night():
     return loop_track(bpm, 8, layers)
 
 
+# ------------------------------------------------------------------ pinball
+def pin_flipper():
+    # "clack" secco della paletta
+    body = note(glide(190, 110, 0.07), 0.07, 'sine', 0.025, attack=0.001) * 1.0
+    click = highpass(noise(0.02), 1800) * env(at(0.02), 0.0006, 0.005) * 0.6
+    return mix((body, 0), (click, 0))
+
+
+def pin_bumper():
+    # "boing" metallico del paraurti
+    a = note(glide(520, 1250, 0.13, 0.5), 0.13, 'sine', 0.06, attack=0.001) * 0.8
+    b = note(glide(1040, 2500, 0.1, 0.5), 0.1, 'square', 0.03, attack=0.001) * 0.18
+    return mix((a, 0), (b, 0))
+
+
+def pin_launch():
+    # molla che scatta, la palla sale
+    n = 0.45
+    zip_ = note(glide(180, 1300, n, 1.6), n, 'saw', 0.3, attack=0.01) * 0.3
+    zip_ = lowpass(zip_, glide(600, 5000, n, 1.4))
+    thump = note(glide(120, 55, 0.12), 0.12, 'sine', 0.05, attack=0.001) * 0.9
+    return mix((zip_, 0), (thump, 0))
+
+
+def pin_drain():
+    # palla persa: discesa triste
+    n = 0.6
+    return mix((note(glide(520, 120, n, 0.8), n, 'tri', 0.35, attack=0.004) * 0.8, 0),
+               (note(glide(262, 60, n, 0.8), n, 'sine', 0.3, attack=0.004) * 0.4, 0))
+
+
 # nome -> (generatore, picco). Il picco regola i volumi relativi.
 SOUNDS = {
     'win': (win, 0.90),
@@ -491,6 +522,10 @@ SOUNDS = {
     'tubedone': (tubedone, 0.80),
     'letter_ok': (letter_ok, 0.75),
     'letter_no': (letter_no, 0.75),
+    'pin_flipper': (pin_flipper, 0.80),
+    'pin_bumper': (pin_bumper, 0.75),
+    'pin_launch': (pin_launch, 0.80),
+    'pin_drain': (pin_drain, 0.80),
 }
 
 LOOPS = {'race_day': music_day, 'race_night': music_night}

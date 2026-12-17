@@ -1,4 +1,2 @@
-Two new games: Archery and Darts.
-Trip reminders: tap the bell on a trip and get a "Your bus leaves in x minutes" notification.
-Minibus Race has a redrawn cover; the Contact button now has a recognisable subject line.
+New game: Pinball, with two tables (Neon night and Cartoon day), three balls and a video for an extra one.
 Improvements and fixes.

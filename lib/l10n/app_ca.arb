@@ -569,5 +569,17 @@
   "archeryCenter": "CENTRE",
   "dartsDoubleN": "DOBLE {n}",
   "dartsTripleN": "TRIPLE {n}",
-  "dartsBullseye": "DIANA"
+  "dartsBullseye": "DIANA",
+  "gamePinball": "Pinball",
+  "gamePinballHow": "Toca a l'esquerra o a la dreta per accionar les paletes i mantén la bola en joc. Colpeja els paraxocs, encén les tres parades per al multiplicador i les lletres B-U-S per a la bonificació. Tens tres boles; si les perds totes pots veure un vídeo per tenir-ne una més.",
+  "pinballThemeNeon": "Nit de neó",
+  "pinballThemeDay": "Dia",
+  "pinballBall": "Bola {n}/{total}",
+  "pinballTap": "Toca a l'esquerra o a la dreta per a les paletes",
+  "pinballExtraNote": "Si perds totes les boles pots veure un vídeo per tenir-ne una d'extra",
+  "pinballStopsBonus": "PARADES COMPLETES",
+  "pinballBusBonus": "BONUS B-U-S",
+  "rewardedBallTitle": "Una bola més?",
+  "rewardedBallMessage": "Mira un anunci breu per jugar una bola extra, conservant la puntuació.",
+  "rewardedBallButton": "Una bola més"
 }

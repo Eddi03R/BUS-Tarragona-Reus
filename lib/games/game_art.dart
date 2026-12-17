@@ -7,7 +7,7 @@ import 'race_painter.dart';
 import 'archery_painter.dart';
 import 'darts_painter.dart';
 
-enum GameKind { busJam, sudoku, maze, battleship, ticTacToe, blocks, g2048, memory, wordle, flow, snake, minesweeper, solitaire, slide, connections, flappy, quiz, checkers, chess, arrows, briscola, race, mastermind, hangman, waterSort, archery, darts }
+enum GameKind { busJam, sudoku, maze, battleship, ticTacToe, blocks, g2048, memory, wordle, flow, snake, minesweeper, solitaire, slide, connections, flappy, quiz, checkers, chess, arrows, briscola, race, mastermind, hangman, waterSort, archery, darts, pinball }
 
 /// Illustrazione di un gioco, disegnata a mano: sta sopra lo sfondo del tema
 /// (tessere dell'elenco giochi e copertina della pagina di avvio).
@@ -33,13 +33,14 @@ class GameArt extends StatelessWidget {
         ),
       );
     }
-    return CustomPaint(painter: _ArtPainter(kind), child: const SizedBox.expand());
+    return CustomPaint(painter: _ArtPainter(kind, night), child: const SizedBox.expand());
   }
 }
 
 class _ArtPainter extends CustomPainter {
   final GameKind kind;
-  _ArtPainter(this.kind);
+  final bool night;
+  _ArtPainter(this.kind, [this.night = true]);
 
   static const _red = Color(0xFFE53935);
   static const _amber = Color(0xFFFFC107);
@@ -105,6 +106,8 @@ class _ArtPainter extends CustomPainter {
         _archery(canvas);
       case GameKind.darts:
         _darts(canvas);
+      case GameKind.pinball:
+        _pinball(canvas);
     }
     canvas.restore();
   }
@@ -635,6 +638,35 @@ class _ArtPainter extends CustomPainter {
           ..lineTo(98, 38)
           ..close(),
         _fill(const Color(0xFFFF5A4E)));
+  }
+
+  /// Mini tavolo del flipper: notte neon oppure giorno a fumetto.
+  void _pinball(Canvas c) {
+    final neon = night;
+    final table = RRect.fromRectAndCorners(const Rect.fromLTWH(26, 6, 68, 108),
+        topLeft: const Radius.circular(34), topRight: const Radius.circular(34), bottomLeft: const Radius.circular(6), bottomRight: const Radius.circular(6));
+    c.drawRRect(
+        table,
+        Paint()
+          ..shader = LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: neon ? const [Color(0xFF1A0F4D), Color(0xFF4A2589)] : const [Color(0xFF7FD3FF), Color(0xFFFFD76A)])
+              .createShader(const Rect.fromLTWH(26, 6, 68, 108)));
+    c.drawRRect(table, Paint()..color = neon ? const Color(0xFFDDE4F4) : const Color(0xFF2B2233)..style = PaintingStyle.stroke..strokeWidth = 3);
+    for (final o in const [Offset(46, 40), Offset(74, 40), Offset(60, 60)]) {
+      c.drawCircle(o, 8, _fill(const Color(0xFF2B2233)));
+      c.drawCircle(o, 5.4, _fill(neon ? const Color(0xFF2F78FF) : const Color(0xFFD63A2F)));
+      c.drawCircle(o, 8, Paint()..color = neon ? const Color(0xFF5EE7FF) : Colors.white..style = PaintingStyle.stroke..strokeWidth = 1.4);
+    }
+    final flip = Paint()
+      ..color = neon ? const Color(0xFFE8392F) : const Color(0xFF2B2233)
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    c.drawLine(const Offset(43, 100), const Offset(57, 106), flip);
+    c.drawLine(const Offset(77, 100), const Offset(63, 106), flip);
+    c.drawCircle(const Offset(66, 82), 4, _fill(Colors.white));
+    c.drawCircle(const Offset(66, 82), 4, Paint()..color = const Color(0xFF8993A6)..style = PaintingStyle.stroke..strokeWidth = 1);
   }
 
   void _darts(Canvas c) {
