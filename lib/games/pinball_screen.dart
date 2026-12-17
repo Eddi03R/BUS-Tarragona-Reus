@@ -200,45 +200,12 @@ class _PinballScreenState extends State<PinballScreen>
           hint: _hint,
           shake: _shake,
         );
-        final Widget scene = neon
-            ? Stack(
-                clipBehavior: Clip.hardEdge,
-                children: [
-                  const Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Color(0xFF0F0830), Color(0xFF1B0F44)],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    height: full,
-                    child: Transform(
-                      alignment: Alignment.bottomCenter,
-                      transform: Matrix4.identity()
-                        ..setEntry(3, 2, 1 / (2.3 * w))
-                        ..rotateX(-.54),
-                      child: CustomPaint(
-                        painter: painter,
-                        child: const SizedBox.expand(),
-                      ),
-                    ),
-                  ),
-                ],
-              )
-            : CustomPaint(painter: painter, child: const SizedBox.expand());
+        final Widget scene = CustomPaint(painter: painter, child: const SizedBox.expand());
         return Center(
           child: SizedBox(
             key: _tableKey,
             width: w,
-            height: neon ? w * 322 / 300 : full,
+            height: full,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Listener(
