@@ -37219,7 +37219,7 @@ M3:function M3(a,b,c){this.a=a
 this.b=b
 this.c=c},
 aJa:function aJa(a){this.b=a},
-aJm(){var s=A.cd("\\d+\\.\\d+\\.\\d+",!0,!1,!1).qx("v1.0.4 (100)")
+aJm(){var s=A.cd("\\d+\\.\\d+\\.\\d+",!0,!1,!1).qx("v1.0.4 (101)")
 s=s==null?null:s.b[0]
 return s==null?"":s},
 a4v(){var s=0,r=A.q(t.H),q=1,p=[],o,n,m
@@ -38969,7 +38969,7 @@ $iZ5:1}
 A.b3X.prototype={
 $1(a){var s=A.eg().b
 s=s==null?null:s.canvasKitBaseUrl
-return(s==null?"https://www.gstatic.com/flutter-canvaskit/95122026668d749d712dbdb069255e7385e5029f/":s)+a},
+return(s==null?"https://www.gstatic.com/flutter-canvaskit/9cd60c2018612c4602571f959abc20236181c996/":s)+a},
 $S:31}
 A.U9.prototype={
 l(){if(this.b)return
@@ -131718,7 +131718,7 @@ if(a2.a){a=s.gx7()
 a0=a2.d?s.grW():s.grV()
 a0=a+": "+a0
 a=a0}else a=a1
-a4.push(A.nT(A.b8(A.a([new A.l6(B.aeY,r,p,new A.aFs(q,a5),!1,a1),new A.l6(B.y6,o,n,new A.aFt(q,a5),!1,a1),new A.l6(B.aeQ,m,k,new A.aFu(q,a5),!1,a1),new A.l6(B.y3,j,i,new A.aFv(q,a5),!1,a1),new A.l6(B.y9,h,g,new A.aFw(q,a5),!1,a1),new A.l6(B.yb,f,e,new A.aFx(q,a5),!1,a1),new A.l6(B.j2,d,c,new A.aFy(a5),!1,a1),new A.l6(B.afb,b,a,new A.aFz(q,a5),!1,a1),new A.l6(B.aeL,s.gxY(),"v1.0.4 (100)",new A.aFA(q,a5),!0,a1)],a3),B.w,B.m,B.l,0,B.C),B.cd,a1,B.ak,a1))
+a4.push(A.nT(A.b8(A.a([new A.l6(B.aeY,r,p,new A.aFs(q,a5),!1,a1),new A.l6(B.y6,o,n,new A.aFt(q,a5),!1,a1),new A.l6(B.aeQ,m,k,new A.aFu(q,a5),!1,a1),new A.l6(B.y3,j,i,new A.aFv(q,a5),!1,a1),new A.l6(B.y9,h,g,new A.aFw(q,a5),!1,a1),new A.l6(B.yb,f,e,new A.aFx(q,a5),!1,a1),new A.l6(B.j2,d,c,new A.aFy(a5),!1,a1),new A.l6(B.afb,b,a,new A.aFz(q,a5),!1,a1),new A.l6(B.aeL,s.gxY(),"v1.0.4 (101)",new A.aFA(q,a5),!0,a1)],a3),B.w,B.m,B.l,0,B.C),B.cd,a1,B.ak,a1))
 a4.push(B.ba)
 s=s.gu4()
 a3=A.E(a5).ax
@@ -132062,7 +132062,7 @@ H(a){var s=A.E(a).ax,r=s.rx
 if(r==null)r=s.k3
 return new A.nA(A.ax(a,B.F,t.J).gxY(),null,new A.aij(r),null)}}
 A.aij.prototype={
-$2(a,b){var s=null,r=A.oE(!1,B.ak,s,s,!0,s,s,s,!0,s,B.afZ,s,s,s,s,new A.aif(a),s,!1,s,s,s,s,s,s,A.x("v1.0.4 (100)",s,s,s,s,s,s,s,s),s,s),q=A.x(b.gEx(),s,s,s,s,B.eD,s,s,s),p=t.p
+$2(a,b){var s=null,r=A.oE(!1,B.ak,s,s,!0,s,s,s,!0,s,B.afZ,s,s,s,s,new A.aif(a),s,!1,s,s,s,s,s,s,A.x("v1.0.4 (101)",s,s,s,s,s,s,s,s),s,s),q=A.x(b.gEx(),s,s,s,s,B.eD,s,s,s),p=t.p
 q=A.a([B.ahr,r,B.ax,A.nT(A.oE(!1,s,s,s,!0,s,s,s,!0,!0,B.afX,s,s,s,s,s,new A.aig(),!1,s,s,s,s,A.x(b.gEw()+"\nlumestudio.app@gmail.com",s,s,s,s,s,s,s,s),s,q,B.yd,s),s,s,B.ak,s)],p)
 r=A.a([],p)
 if(A.b6()!==B.aV)B.b.M(r,A.a([B.b9,new A.eL(B.FT,b.gx8(),new A.aih(),!1,s)],p))
@@ -132091,7 +132091,7 @@ $0(){A.cP(this.a,!1).k9(null)
 return null},
 $S:0}
 A.aig.prototype={
-$0(){return A.lj(A.er("mailto:lumestudio.app@gmail.com?subject="+A.id(2,"[ErasBus-App] Segnalazione",B.ao,!1)+"&body="+A.id(2,"\n\n---\nv1.0.4 (100) \xb7 Sito",B.ao,!1),0,null),B.dW)},
+$0(){return A.lj(A.er("mailto:lumestudio.app@gmail.com?subject="+A.id(2,"[ErasBus-App] Segnalazione",B.ao,!1)+"&body="+A.id(2,"\n\n---\nv1.0.4 (101) \xb7 Sito",B.ao,!1),0,null),B.dW)},
 $S:0}
 A.aih.prototype={
 $0(){return A.lj(A.er(u.H,0,null),B.dW)},
